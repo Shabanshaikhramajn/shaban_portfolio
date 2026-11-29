@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   motion,
   AnimatePresence,
@@ -16,8 +16,28 @@ import {
   CheckCircle2,
   Layers,
   Smartphone,
+  Monitor,
+  Globe,
+  ChevronDown,
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import work360AttendanceReports from "@/assets/work360_attendance_reports.jpg";
+import work360AttendanceHistory from "@/assets/work360_attendance_history.jpg";
+import work360Performance from "@/assets/work360_performance.jpg";
+import work360TeamBoard from "@/assets/work360_team_board.jpg";
+import work360Login from "@/assets/work360_login.jpg";
+import bellokeyDashboard from "@/assets/bellokey_dashboard.jpg";
+import bellokeyProperties from "@/assets/bellokey_properties.jpg";
+import bellokeyTeamPerformance from "@/assets/bellokey_team_performance.jpg";
+import bellokeyMarketing from "@/assets/bellokey_marketing.jpg";
+import bellokeyLiveTours from "@/assets/bellokey_live_tours.jpg";
+import bellokeyBilling from "@/assets/bellokey_billing.jpg";
+import bellokeyAdminDashboard from "@/assets/bellokey_admin_dashboard.jpg";
+import bellokeyAdminAppAnalytics from "@/assets/bellokey_admin_app_analytics.jpg";
+import bellokeyAdminChatAnalytics from "@/assets/bellokey_admin_chat_analytics.jpg";
+import bellokeyAdminUsers from "@/assets/bellokey_admin_users.jpg";
+import bellokeyAdminSubscriptions from "@/assets/bellokey_admin_subscriptions.jpg";
+import bellokeyAdminReports from "@/assets/bellokey_admin_reports.jpg";
 import ImageGalleryModal from "@/components/ui/ImageGalleryModal";
 
 const PlayStoreIcon = () => (
@@ -220,32 +240,44 @@ export const projects = [
     accentMuted: "rgba(6,182,212,0.14)",
   },
   {
-    title: "AI - Suggestions App",
-    subtitle: "AI-Powered Real-Time Topic & Chat Assistant",
-    category: "AI & PropTech",
-    liveStore: false,
-    icon: null,
-    badge: "Gemini AI",
+    title: "Vatsalya",
+    subtitle: "Farm-Fresh Dairy Delivery · Milk, Ghee & Chhaas",
+    category: "E-Commerce",
+    liveStore: true,
+    developer: "Vatsalya Farm",
+    icon: "/images/vatsalya_icon.jpg",
+    badge: "5.0 ★ Rated",
     description:
-      "An AI-powered chat application that delivers real-time conversations and intelligent suggestions on trending and hot topics. Leveraging advanced Gemini AI models, the app provides context-aware responses and personalized recommendations.",
+      "A farm-to-doorstep dairy ordering app for Vatsalya Farm, letting customers order fresh buffalo and cow milk, chhaas, and traditionally-made ghee for home delivery. Built with a calendar-based delivery scheduler, flexible per-product subscriptions, and a clean, fast checkout flow — live on both the Play Store and App Store.",
     features: [
-      "Context-Aware Gemini AI Conversations",
-      "Trending Topic Smart Prompts",
-      "Clean BLoC State Architecture",
+      "Calendar-Based Delivery Scheduling",
+      "Flexible, Per-Product Subscriptions",
+      "Product Catalog with Price Variants",
+      "Order History & Delivery Tracking",
     ],
-    technologies: ["Flutter", "Dart", "Firebase", "REST API", "Bloc", "Gemini"],
+    technologies: ["Flutter", "Dart", "BLoC", "Clean Architecture", "REST API"],
     images: [
-      "/images/sugg_1.png",
-      "/images/sugg_2.png",
-      "/images/sugg_3.png",
-      "/images/sugg_4.png",
-      "/images/sugg_5.png",
+      "/images/vatsalya_home.jpg",
+      "/images/vatsalya_products.jpg",
+      "/images/vatsalya_ghee_detail.jpg",
+      "/images/vatsalya_subscription.jpg",
     ],
-    links: [],
-    githubUrl: "https://github.com/Shabanshaikhramajn/AI_suggestions_app.git",
-    accent: "#6366f1",
-    accentSecondary: "#a855f7",
-    accentMuted: "rgba(99,102,241,0.14)",
+    links: [
+      {
+        label: "Play Store",
+        type: "play",
+        url: "https://play.google.com/store/apps/details?id=com.vatsalya&hl=en_IN",
+      },
+      {
+        label: "App Store",
+        type: "apple",
+        url: "https://apps.apple.com/in/app/vatsalya/id6749257871",
+      },
+    ],
+    githubUrl: null,
+    accent: "#65a30d",
+    accentSecondary: "#84cc16",
+    accentMuted: "rgba(101,163,13,0.14)",
   },
   {
     title: "Shop App",
@@ -335,6 +367,34 @@ export const projects = [
     accent: "#22c55e",
     accentSecondary: "#10b981",
     accentMuted: "rgba(34,197,94,0.14)",
+  },
+  {
+    title: "AI - Suggestions App",
+    subtitle: "AI-Powered Real-Time Topic & Chat Assistant",
+    category: "AI & PropTech",
+    liveStore: false,
+    icon: null,
+    badge: "Gemini AI",
+    description:
+      "An AI-powered chat application that delivers real-time conversations and intelligent suggestions on trending and hot topics. Leveraging advanced Gemini AI models, the app provides context-aware responses and personalized recommendations.",
+    features: [
+      "Context-Aware Gemini AI Conversations",
+      "Trending Topic Smart Prompts",
+      "Clean BLoC State Architecture",
+    ],
+    technologies: ["Flutter", "Dart", "Firebase", "REST API", "Bloc", "Gemini"],
+    images: [
+      "/images/sugg_1.png",
+      "/images/sugg_2.png",
+      "/images/sugg_3.png",
+      "/images/sugg_4.png",
+      "/images/sugg_5.png",
+    ],
+    links: [],
+    githubUrl: "https://github.com/Shabanshaikhramajn/AI_suggestions_app.git",
+    accent: "#6366f1",
+    accentSecondary: "#a855f7",
+    accentMuted: "rgba(99,102,241,0.14)",
   },
 ];
 
@@ -1114,6 +1174,441 @@ const ProjectCard = ({ project, index, openGallery }) => {
   );
 };
 
+const WORK360_SLIDES = [
+  {
+    title: "Sign In",
+    caption: "Secure authentication screen for the Work360 desktop client.",
+    image: work360Login,
+  },
+  {
+    title: "Attendance Reports",
+    caption: "Outstanding-attendance score, daily hours chart, and a monthly present/late/overtime breakdown.",
+    image: work360AttendanceReports,
+  },
+  {
+    title: "Attendance History",
+    caption: "A full calendar view of attendance history with per-day clock-in / clock-out logs.",
+    image: work360AttendanceHistory,
+  },
+  {
+    title: "My Performance",
+    caption: "Personal performance dashboard — completion rate, weekly task trends, and recently completed work.",
+    image: work360Performance,
+  },
+  {
+    title: "Team Board",
+    caption: "Company-wide Kanban board for tracking every task's status across the team in real time.",
+    image: work360TeamBoard,
+  },
+];
+
+const BELLOKEY_SLIDES = [
+  {
+    title: "Dashboard Overview",
+    caption: "Real-time overview of sales, occupancy, active agents, portfolio value, and growth trends.",
+    image: bellokeyDashboard,
+  },
+  {
+    title: "Properties Portfolio",
+    caption: "Portfolio-wide view of property value, views, inquiries, saves, and listing performance.",
+    image: bellokeyProperties,
+  },
+  {
+    title: "Team Performance",
+    caption: "Commission tracking, revenue trends, and a leaderboard of top-performing agents.",
+    image: bellokeyTeamPerformance,
+  },
+  {
+    title: "Marketing Overview",
+    caption: "Lead generation, campaign performance, connected ad accounts, and conversion funnel.",
+    image: bellokeyMarketing,
+  },
+  {
+    title: "Live Tours",
+    caption: "Live virtual property tours with real-time viewer count and engagement analytics.",
+    image: bellokeyLiveTours,
+  },
+  {
+    title: "Billing & Wallet",
+    caption: "Subscription plans, credit packages, and payment management for the agency.",
+    image: bellokeyBilling,
+  },
+];
+
+const BELLOKEY_ADMIN_SLIDES = [
+  {
+    title: "Dashboard Overview",
+    caption: "Platform-wide stats — user growth, AI-chat intent breakdown, gender/age distribution, and property analytics at a glance.",
+    image: bellokeyAdminDashboard,
+  },
+  {
+    title: "App Analytics",
+    caption: "Mobile app performance — downloads, active users, retention cohorts, and crash-free rate across iOS and Android.",
+    image: bellokeyAdminAppAnalytics,
+  },
+  {
+    title: "AI Chat Analytics",
+    caption: "Usage analytics for the in-app AI assistant — session volume, message trends, and intent breakdown over time.",
+    image: bellokeyAdminChatAnalytics,
+  },
+  {
+    title: "User Management",
+    caption: "Searchable directory of every platform user, with role and status controls and account-level analytics.",
+    image: bellokeyAdminUsers,
+  },
+  {
+    title: "Subscriptions & Credits",
+    caption: "Revenue, credit utilization, and subscription-health tracking, plus full control over pricing plans.",
+    image: bellokeyAdminSubscriptions,
+  },
+  {
+    title: "Reports & Moderation",
+    caption: "Moderation queue for flagged content and accounts — reports by reason, status, target type, and risk level.",
+    image: bellokeyAdminReports,
+  },
+];
+
+const ProjectShowcase = ({
+  badgeIcon: BadgeIcon,
+  badgeLabel,
+  title,
+  tag,
+  description,
+  techTags,
+  slides,
+  liveUrl,
+  altPrefix,
+  aspectClass = "aspect-[1351/890]",
+  openGallery,
+  cardIndex = 0,
+}) => {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const [imgHovered, setImgHovered] = useState(false);
+
+  const total = slides.length;
+
+  const goTo = (nextIndex) => {
+    setDirection(nextIndex > index ? 1 : -1);
+    setIndex((nextIndex + total) % total);
+  };
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setIndex((prev) => (prev + 1) % total);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused, total]);
+
+  const activeSlide = slides[index];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, delay: cardIndex * 0.12 }}
+      whileHover={{
+        y: -6,
+        boxShadow: "0 25px 70px -20px rgba(139,92,246,0.35)",
+        transition: { type: "spring", stiffness: 300, damping: 22 },
+      }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      style={{
+        position: "relative",
+        borderRadius: 24,
+        overflow: "hidden",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        background:
+          "linear-gradient(180deg, rgba(30,41,59,0.55) 0%, rgba(15,23,42,0.82) 100%)",
+        border: "1px solid rgba(255,255,255,0.09)",
+        backdropFilter: "blur(16px)",
+      }}
+    >
+      <motion.div
+        animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
+        style={{
+          height: 3,
+          backgroundImage: "linear-gradient(90deg, #a855f7, #3b82f6, transparent, #a855f7)",
+          backgroundSize: "200% 100%",
+        }}
+      />
+
+      <div style={{ padding: "22px 24px 0" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 10,
+            marginBottom: 14,
+          }}
+        >
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "4px 11px",
+              borderRadius: 999,
+              background: "rgba(168, 85, 247, 0.14)",
+              border: "1px solid rgba(168, 85, 247, 0.35)",
+              color: "#c084fc",
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: "0.05em",
+            }}
+          >
+            <BadgeIcon size={12} />
+            {badgeLabel}
+          </div>
+
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                padding: "4px 11px",
+                borderRadius: 999,
+                background: "rgba(255,255,255,0.07)",
+                border: "1px solid rgba(255,255,255,0.14)",
+                color: "rgba(255,255,255,0.85)",
+                fontSize: 11,
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              View Live
+              <ArrowUpRight size={12} />
+            </a>
+          )}
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+          <h3 style={{ fontSize: 26, fontWeight: 800, color: "#f8fafc", margin: 0, letterSpacing: "-0.02em" }}>
+            {title}
+          </h3>
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              color: "rgba(255,255,255,0.55)",
+              border: "1px solid rgba(255,255,255,0.14)",
+              borderRadius: 999,
+              padding: "2px 9px",
+            }}
+          >
+            {tag}
+          </span>
+        </div>
+
+        <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.65)", marginBottom: 16 }}>
+          {description}
+        </p>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 18 }}>
+          {techTags.map((tagItem) => (
+            <motion.span
+              key={tagItem}
+              whileHover={{ scale: 1.08, backgroundColor: "rgba(255,255,255,0.12)" }}
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "4px 10px",
+                borderRadius: 999,
+                background: "rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                color: "rgba(255,255,255,0.75)",
+                cursor: "default",
+              }}
+            >
+              {tagItem}
+            </motion.span>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ padding: "0 24px 24px", marginTop: "auto" }}>
+        <motion.div
+          onMouseEnter={() => setImgHovered(true)}
+          onMouseLeave={() => setImgHovered(false)}
+          onClick={() => openGallery && openGallery(slides.map((s) => s.image), index, `${title} — ${activeSlide.title}`)}
+          whileHover={{
+            boxShadow: "0 22px 50px -14px rgba(168,85,247,0.4)",
+          }}
+          style={{
+            position: "relative",
+            borderRadius: 16,
+            overflow: "hidden",
+            border: "1px solid rgba(255,255,255,0.1)",
+            background: "#0b0f1a",
+            cursor: openGallery ? "pointer" : "default",
+          }}
+        >
+          <div className={`relative w-full ${aspectClass} overflow-hidden`}>
+            <AnimatePresence initial={false} custom={direction} mode="wait">
+              <motion.img
+                key={activeSlide.title}
+                src={activeSlide.image}
+                alt={`${altPrefix} — ${activeSlide.title}`}
+                custom={direction}
+                initial={{ opacity: 0, x: direction * 50 }}
+                animate={{ opacity: 1, x: 0, scale: imgHovered ? 1.045 : 1 }}
+                exit={{ opacity: 0, x: -direction * 50 }}
+                transition={{ duration: 0.55, ease: "easeInOut" }}
+                className="absolute inset-0 w-full h-full object-contain"
+              />
+            </AnimatePresence>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: imgHovered ? 1 : 0, y: imgHovered ? 0 : -6 }}
+            style={{
+              position: "absolute",
+              top: 10,
+              right: 10,
+              zIndex: 30,
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+              padding: "5px 11px",
+              borderRadius: 999,
+              fontSize: 11,
+              fontWeight: 600,
+              background: "rgba(15, 23, 42, 0.82)",
+              color: "#f8fafc",
+              border: "1px solid rgba(168,85,247,0.4)",
+              backdropFilter: "blur(8px)",
+              pointerEvents: "none",
+            }}
+          >
+            <Maximize2 size={11} />
+            View Full Screen
+          </motion.div>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goTo(index - 1);
+            }}
+            aria-label="Previous screen"
+            style={{
+              position: "absolute",
+              left: 10,
+              top: "50%",
+              transform: "translateY(-50%)",
+              zIndex: 10,
+              width: 36,
+              height: 36,
+              borderRadius: "50%",
+              background: "rgba(15, 23, 42, 0.75)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              color: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goTo(index + 1);
+            }}
+            aria-label="Next screen"
+            style={{
+              position: "absolute",
+              right: 10,
+              top: "50%",
+              transform: "translateY(-50%)",
+              zIndex: 10,
+              width: 36,
+              height: 36,
+              borderRadius: "50%",
+              background: "rgba(15, 23, 42, 0.75)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              color: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            <ChevronRight size={18} />
+          </button>
+
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              padding: "14px 18px",
+              background: "linear-gradient(0deg, rgba(0,0,0,0.75) 0%, transparent 100%)",
+            }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.title}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.3 }}
+              >
+                <p style={{ color: "#fff", fontSize: 13.5, fontWeight: 700, marginBottom: 2 }}>
+                  {activeSlide.title}
+                </p>
+                <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, lineHeight: 1.5 }}>
+                  {activeSlide.caption}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        <div style={{ display: "flex", justifyContent: "center", gap: 7, marginTop: 14 }}>
+          {slides.map((slide, i) => (
+            <button
+              key={slide.title}
+              onClick={() => goTo(i)}
+              aria-label={`Show ${slide.title}`}
+              style={{
+                width: i === index ? 22 : 7,
+                height: 7,
+                borderRadius: 999,
+                border: "none",
+                cursor: "pointer",
+                background:
+                  i === index
+                    ? "linear-gradient(90deg, #a855f7, #3b82f6)"
+                    : "rgba(255,255,255,0.18)",
+                transition: "all 0.3s ease",
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const CATEGORIES = [
   { id: "all", label: "All Projects" },
   { id: "live", label: "Live on Store" },
@@ -1125,6 +1620,7 @@ const CATEGORIES = [
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showAllApps, setShowAllApps] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [galleryImages, setGalleryImages] = useState([]);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -1137,6 +1633,16 @@ const Projects = () => {
   });
 
   const liveAppsCount = projects.filter((p) => p.liveStore).length;
+
+  const INITIAL_APPS_VISIBLE = 6;
+  const visibleProjects = showAllApps
+    ? filteredProjects
+    : filteredProjects.slice(0, INITIAL_APPS_VISIBLE);
+  const hasMoreApps = filteredProjects.length > INITIAL_APPS_VISIBLE;
+
+  useEffect(() => {
+    setShowAllApps(false);
+  }, [selectedCategory]);
 
   return (
     <section id="projects" style={{ padding: "36px 16px 64px" }}>
@@ -1178,7 +1684,7 @@ const Projects = () => {
               fontSize: "clamp(32px, 5vw, 52px)",
               fontWeight: 800,
               letterSpacing: "-0.03em",
-              color: "#f1f5f9",
+              color: "hsl(var(--foreground))",
               margin: "0 0 14px",
             }}
           >
@@ -1190,7 +1696,7 @@ const Projects = () => {
 
           <p
             style={{
-              color: "rgba(255,255,255,0.55)",
+              color: "hsl(var(--muted-foreground))",
               fontSize: 15.5,
               maxWidth: 620,
               margin: "0 auto 28px",
@@ -1198,11 +1704,11 @@ const Projects = () => {
             }}
           >
             Real-world Flutter & native mobile apps deployed on{" "}
-            <span className="text-slate-200 font-medium">
+            <span className="text-foreground font-medium">
               Google Play Store
             </span>{" "}
             and{" "}
-            <span className="text-slate-200 font-medium">Apple App Store</span>{" "}
+            <span className="text-foreground font-medium">Apple App Store</span>{" "}
             — spanning AI PropTech, Live Streaming Social, and Cross-Border
             FinTech.
           </p>
@@ -1239,13 +1745,13 @@ const Projects = () => {
                     borderRadius: 999,
                     fontSize: 13,
                     fontWeight: 600,
-                    color: isActive ? "#fff" : "rgba(255,255,255,0.6)",
+                    color: isActive ? "#fff" : "hsl(var(--muted-foreground))",
                     background: isActive
                       ? "transparent"
-                      : "rgba(255,255,255,0.04)",
+                      : "hsl(var(--muted) / 0.6)",
                     border: isActive
                       ? "1px solid rgba(59,130,246,0.5)"
-                      : "1px solid rgba(255,255,255,0.08)",
+                      : "1px solid hsl(var(--border))",
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
@@ -1278,8 +1784,8 @@ const Projects = () => {
                       borderRadius: 999,
                       background: isActive
                         ? "rgba(255,255,255,0.2)"
-                        : "rgba(255,255,255,0.08)",
-                      color: isActive ? "#fff" : "rgba(255,255,255,0.5)",
+                        : "hsl(var(--muted) / 0.8)",
+                      color: isActive ? "#fff" : "hsl(var(--muted-foreground))",
                     }}
                   >
                     {count}
@@ -1300,14 +1806,14 @@ const Projects = () => {
           }}
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
+            {visibleProjects.map((project, i) => (
               <ProjectCard
                 key={project.title}
                 project={project}
                 index={i}
-                openGallery={(images, index, title) => {
+                openGallery={(images, imgIndex, title) => {
                   setGalleryImages(images);
-                  setSelectedImage(index);
+                  setSelectedImage(imgIndex);
                   setGalleryTitle(title || project.title);
                   setGalleryOpen(true);
                 }}
@@ -1315,6 +1821,182 @@ const Projects = () => {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {hasMoreApps && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            style={{ display: "flex", justifyContent: "center", marginTop: 36, marginBottom: 56 }}
+          >
+            <motion.button
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setShowAllApps((prev) => !prev)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "11px 26px",
+                borderRadius: 999,
+                fontSize: 14,
+                fontWeight: 600,
+                color: "#fff",
+                background: "linear-gradient(135deg, rgba(59,130,246,0.9), rgba(139,92,246,0.9))",
+                border: "1px solid rgba(255,255,255,0.14)",
+                cursor: "pointer",
+                boxShadow: "0 10px 30px -10px rgba(99,102,241,0.6)",
+              }}
+            >
+              {showAllApps ? "Show Less" : `Show ${filteredProjects.length - INITIAL_APPS_VISIBLE} More Apps`}
+              <motion.span
+                animate={{ rotate: showAllApps ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+                style={{ display: "flex" }}
+              >
+                <ChevronDown size={16} />
+              </motion.span>
+            </motion.button>
+          </motion.div>
+        )}
+
+        {/* Desktop & Web Platforms Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          style={{ textAlign: "center", margin: hasMoreApps ? "0 0 36px" : "56px 0 36px" }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 16px",
+              borderRadius: 999,
+              background: "rgba(168, 85, 247, 0.12)",
+              border: "1px solid rgba(168, 85, 247, 0.3)",
+              color: "#c084fc",
+              fontSize: 12,
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              marginBottom: 14,
+            }}
+          >
+            <Monitor size={14} />
+            Desktop & Web Engineering
+          </motion.div>
+
+          <h2
+            style={{
+              fontSize: "clamp(28px, 4.2vw, 44px)",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: "hsl(var(--foreground))",
+              margin: "0 0 14px",
+            }}
+          >
+            Desktop &{" "}
+            <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-emerald-400 bg-clip-text text-transparent">
+              Web Platforms
+            </span>
+          </h2>
+
+          <p
+            style={{
+              color: "hsl(var(--muted-foreground))",
+              fontSize: 15.5,
+              maxWidth: 640,
+              margin: "0 auto",
+              lineHeight: 1.6,
+            }}
+          >
+            Larger, production back-office systems built solo — a cross-platform desktop HRMS and two
+            Flutter Web consoles, each with its own large, modular codebase. Hover a screenshot to zoom in,
+            click it to view full screen.
+          </p>
+        </motion.div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr",
+            gap: 24,
+            marginBottom: 24,
+          }}
+        >
+          <ProjectShowcase
+            cardIndex={0}
+            badgeIcon={Globe}
+            badgeLabel="FEATURED WEB APPLICATION"
+            title="BelloKey Developer Portal"
+            tag="Flutter Web · Admin Console"
+            description="A Flutter web admin console powering the BelloKey real-estate platform's back office — property portfolio analytics, agent and team performance, live engagement tracking, marketing campaigns, commission and billing, and live virtual property tours, all built on a large multi-module Clean Architecture + BLoC codebase."
+            techTags={["Flutter Web", "Dart", "BLoC", "Clean Architecture", "fl_chart", "WebRTC", "Google Fonts", "REST API"]}
+            slides={BELLOKEY_SLIDES}
+            liveUrl="https://developer.bellokey.com/login"
+            altPrefix="BelloKey Developer Portal"
+            aspectClass="aspect-[16/9]"
+            openGallery={(images, imgIndex, galleryTitleText) => {
+              setGalleryImages(images);
+              setSelectedImage(imgIndex);
+              setGalleryTitle(galleryTitleText);
+              setGalleryOpen(true);
+            }}
+          />
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+            gap: 24,
+            marginBottom: 32,
+            alignItems: "stretch",
+          }}
+        >
+          <ProjectShowcase
+            cardIndex={1}
+            badgeIcon={Monitor}
+            badgeLabel="FEATURED DESKTOP APPLICATION"
+            title="Work360"
+            tag="macOS · Windows · Linux"
+            description="A full HRMS (Human Resource Management System) desktop application built end-to-end in Flutter — covering attendance tracking, task and leave management, team Kanban boards, and personal performance analytics, running natively across macOS, Windows, and Linux from one Dart codebase. Designed and built solo, from architecture to UI."
+            techTags={["Flutter", "Dart", "BLoC", "Clean Architecture", "GetIt", "GoRouter", "Dio", "Hive"]}
+            slides={WORK360_SLIDES}
+            altPrefix="Work360 desktop app"
+            aspectClass="aspect-[1351/890]"
+            openGallery={(images, imgIndex, galleryTitleText) => {
+              setGalleryImages(images);
+              setSelectedImage(imgIndex);
+              setGalleryTitle(galleryTitleText);
+              setGalleryOpen(true);
+            }}
+          />
+          <ProjectShowcase
+            cardIndex={2}
+            badgeIcon={Globe}
+            badgeLabel="FEATURED ADMIN PLATFORM"
+            title="BelloKey Admin"
+            tag="Flutter Web · Internal Console"
+            description="The internal admin console for the BelloKey platform — giving the team one dashboard to track app and AI-chat analytics, manage users and subscriptions, moderate flagged reports, and run distress-deal, news, and Telegram-lead operations. A large, modular Flutter Web app with its own file-size and code-quality enforcement via Git hooks and CI."
+            techTags={["Flutter Web", "Dart", "GetX", "Dio", "fl_chart", "data_table_2", "WebSocket", "PDF Export"]}
+            slides={BELLOKEY_ADMIN_SLIDES}
+            altPrefix="BelloKey Admin"
+            aspectClass="aspect-[16/9]"
+            openGallery={(images, imgIndex, galleryTitleText) => {
+              setGalleryImages(images);
+              setSelectedImage(imgIndex);
+              setGalleryTitle(galleryTitleText);
+              setGalleryOpen(true);
+            }}
+          />
+        </div>
       </div>
 
       {galleryOpen && galleryImages.length > 0 && (

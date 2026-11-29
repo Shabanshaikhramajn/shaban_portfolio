@@ -5,7 +5,9 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Experience from '@/components/Experience';
+import Certifications from '@/components/Certifications';
 import Projects from '@/components/Projects';
+import GithubContributions from '@/components/GithubContributions';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { Toaster } from '@/components/ui/toaster';
@@ -26,9 +28,11 @@ function App() {
         <main>
           <Hero />
            <Projects />
-          <About />
+          <GithubContributions />
           <Skills />
+          <About />
           <Experience />
+          <Certifications />
           <Contact />
         </main>
         <Footer />

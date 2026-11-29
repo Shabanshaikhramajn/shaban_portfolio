@@ -14,6 +14,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import akashPhoto from "@/assets/shaban.jpg";
+import shabanProfessionalPhoto from "@/assets/shaban_professional.jpg";
+
+// Profile photo carousel — new headshot shown first, original photo kept unchanged after it
+const PROFILE_PHOTOS = [shabanProfessionalPhoto, akashPhoto];
 
 // Resume path (Vite / GitHub Pages safe)
 const RESUME_PATH = `${import.meta.env.BASE_URL}resume/shaban_flutter_3y.pdf`;
@@ -67,12 +71,20 @@ const LIVE_STORE_APPS = [
 const Hero = () => {
   const { toast } = useToast();
   const [roleIndex, setRoleIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.length);
     }, 3000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const photoInterval = setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % PROFILE_PHOTOS.length);
+    }, 3200);
+    return () => clearInterval(photoInterval);
   }, []);
 
   const handleLinkedIn = () =>
@@ -215,10 +227,10 @@ const Hero = () => {
           {/* Interactive Live Store Apps Dock */}
           <motion.div
             variants={itemVariants}
-            className="mb-7 p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-md max-w-xl mx-auto lg:mx-0"
+            className="mb-7 p-3.5 rounded-2xl bg-muted/60 border border-border backdrop-blur-md max-w-xl mx-auto lg:mx-0"
           >
             <div className="flex items-center justify-between mb-2.5 px-1">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
                 Published Apps on Play Store & App Store
               </span>
@@ -240,7 +252,7 @@ const Hero = () => {
                   onClick={() =>
                     window.open(app.playUrl, "_blank", "noopener,noreferrer")
                   }
-                  className="group cursor-pointer flex items-center gap-2.5 p-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/70 hover:border-blue-500/50 transition-all"
+                  className="group cursor-pointer flex items-center gap-2.5 p-2 rounded-xl bg-card/70 hover:bg-card border border-border/70 hover:border-blue-500/50 transition-all"
                 >
                   <img
                     src={app.icon}
@@ -248,10 +260,10 @@ const Hero = () => {
                     className="w-9 h-9 rounded-lg object-cover shrink-0 shadow-md"
                   />
                   <div className="min-w-0 text-left">
-                    <p className="text-xs font-bold text-slate-100 truncate group-hover:text-blue-400 transition-colors">
+                    <p className="text-xs font-bold text-foreground truncate group-hover:text-blue-400 transition-colors">
                       {app.name}
                     </p>
-                    <p className="text-[10px] text-slate-400 truncate">
+                    <p className="text-[10px] text-muted-foreground truncate">
                       {app.tag}
                     </p>
                   </div>
@@ -282,7 +294,7 @@ const Hero = () => {
             <Button
               onClick={handleGitHub}
               variant="outline"
-              className="px-6 py-3 rounded-full flex items-center border-slate-700 hover:border-blue-500/60 transform transition-transform hover:scale-105"
+              className="px-6 py-3 rounded-full flex items-center border-border hover:border-blue-500/60 transform transition-transform hover:scale-105"
             >
               <Github className="mr-2 w-4 h-4" /> GitHub
             </Button>
@@ -321,25 +333,32 @@ const Hero = () => {
               rounded-3xl bg-white/10 dark:bg-slate-900/80 p-3 shadow-2xl border border-white/15 overflow-hidden group"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-orange-400/20 via-transparent to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
-              <img
-                src={akashPhoto}
-                alt="Shaban Shaikh"
-                className="w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
-              />
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={photoIndex}
+                  src={PROFILE_PHOTOS[photoIndex]}
+                  alt="Shaban Shaikh"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.75, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                />
+              </AnimatePresence>
             </div>
 
             {/* Floating Badge 1: Experience */}
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-4 sm:-left-8 top-8 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
+              className="absolute -left-4 sm:-left-8 top-8 bg-card/90 backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
             >
               <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400">
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-white">3+ Years</p>
-                <p className="text-[10px] text-slate-400">Flutter Experience</p>
+                <p className="text-xs font-bold text-foreground">3+ Years</p>
+                <p className="text-[10px] text-muted-foreground">Flutter Experience</p>
               </div>
             </motion.div>
 
@@ -347,14 +366,14 @@ const Hero = () => {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-3 sm:-right-6 bottom-10 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
+              className="absolute -right-3 sm:-right-6 bottom-10 bg-card/90 backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
             >
               <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <Code2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-white">8+ Production Apps</p>
-                <p className="text-[10px] text-slate-400">Play Store & iOS</p>
+                <p className="text-xs font-bold text-foreground">8+ Production Apps</p>
+                <p className="text-[10px] text-muted-foreground">Play Store & iOS</p>
               </div>
             </motion.div>
           </motion.div>

@@ -28,7 +28,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-slate-900/80 backdrop-blur-sm border-t border-slate-800 py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-muted/50 backdrop-blur-sm border-t border-border py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col items-center text-center space-y-6 lg:space-y-8">
           <motion.div
@@ -42,25 +42,25 @@ const Footer = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleSocialClick('github')}
-              className="p-3 bg-slate-800 hover:bg-slate-700 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
+              className="p-3 bg-muted hover:bg-muted/70 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
             >
-              <Github className="w-5 h-5 text-slate-300 hover:text-white" />
+              <Github className="w-5 h-5 text-muted-foreground hover:text-foreground" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleSocialClick('linkedin')}
-              className="p-3 bg-slate-800 hover:bg-slate-700 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
+              className="p-3 bg-muted hover:bg-muted/70 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
             >
-              <Linkedin className="w-5 h-5 text-slate-300 hover:text-white" />
+              <Linkedin className="w-5 h-5 text-muted-foreground hover:text-foreground" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleSocialClick('email')}
-              className="p-3 bg-slate-800 hover:bg-slate-700 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
+              className="p-3 bg-muted hover:bg-muted/70 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
             >
-              <Mail className="w-5 h-5 text-slate-300 hover:text-white" />
+              <Mail className="w-5 h-5 text-muted-foreground hover:text-foreground" />
             </motion.button>
           </motion.div>
 
@@ -71,10 +71,10 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-2"
           >
-            <p className="text-base lg:text-lg text-slate-300 flex items-center justify-center gap-2">
+            <p className="text-base lg:text-lg text-muted-foreground flex items-center justify-center gap-2">
               Made with <Heart className="w-5 h-5 text-red-500 fill-current" /> by Shaban shaikh
             </p>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-muted-foreground">
               2025 © All rights reserved
             </p>
           </motion.div>

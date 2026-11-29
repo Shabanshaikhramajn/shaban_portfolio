@@ -127,7 +127,7 @@ const experiences = [
     role: "Flutter Developer",
     company: "Calyx Solutions UK Ltd",
     location: "Rajarampuri, Kolhapur",
-    duration: "June 2025 – Present (1 Year)",
+    duration: "June 2025 – July 2026 (1 Year 1 Month)",
     responsibilities: [
       "Developed international payments mobile applications with high-level security and Firebase push notifications.",
       "Integrated multiple payment gateways including Payceller, AccessMS, Volume and TrustPayments.",
@@ -155,7 +155,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="py-4 lg:py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/50"
+      className="py-4 lg:py-16 px-4 sm:px-6 lg:px-8 bg-muted/50"
     >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
@@ -172,7 +172,7 @@ const Experience = () => {
             </span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto rounded-full" />
-          <p className="text-slate-400 mt-4">
+          <p className="text-muted-foreground mt-4">
             Total Experience: <span className="text-cyan-400 font-semibold">3+ Years</span>
           </p>
         </motion.div>
@@ -186,7 +186,7 @@ const Experience = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-slate-800/50 backdrop-blur-sm p-6 lg:p-8 rounded-xl border border-slate-700 hover:border-blue-500 transition-all shadow-lg hover:shadow-blue-500/20"
+              className="bg-card/80 backdrop-blur-sm p-6 lg:p-8 rounded-xl border border-border hover:border-blue-500 transition-all shadow-lg hover:shadow-blue-500/20"
             >
               <div className="flex items-start gap-4 mb-5">
                 <div className="bg-gradient-to-br from-blue-500 to-cyan-500 p-3 rounded-lg">
@@ -194,14 +194,14 @@ const Experience = () => {
                 </div>
 
                 <div className="flex-1">
-                  <h3 className="text-xl lg:text-2xl font-bold text-white">
+                  <h3 className="text-xl lg:text-2xl font-bold text-foreground">
                     {exp.role}
                   </h3>
                   <p className="text-blue-400 font-semibold text-lg">
                     {exp.company}
                   </p>
 
-                  <div className="flex flex-wrap gap-4 mt-2 text-sm text-slate-400">
+                  <div className="flex flex-wrap gap-4 mt-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <MapPin size={16} className="text-cyan-400" />
                       <span>{exp.location}</span>
@@ -222,7 +222,7 @@ const Experience = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
-                    className="flex items-start gap-3 text-slate-300"
+                    className="flex items-start gap-3 text-muted-foreground"
                   >
                     <span className="text-cyan-400 mt-1">▹</span>
                     <span>{item}</span>
