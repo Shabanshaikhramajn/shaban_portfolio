@@ -52,6 +52,17 @@ const AppStoreIcon = () => (
   </svg>
 );
 
+const getMediaMeta = (item) => {
+  if (item && typeof item === "object") {
+    return {
+      src: item.src,
+      poster: item.poster,
+      isVideo: item.type === "video",
+    };
+  }
+  return { src: item, poster: undefined, isVideo: false };
+};
+
 export const projects = [
   {
     title: "Bellokey",
@@ -136,6 +147,21 @@ export const projects = [
       "In-App Purchases",
     ],
     images: [
+      {
+        type: "video",
+        src: "/images/blingram_video_1.mp4",
+        poster: "/images/blingram_video_1_poster.jpg",
+      },
+      {
+        type: "video",
+        src: "/images/blingram_video_2.mp4",
+        poster: "/images/blingram_video_2_poster.jpg",
+      },
+      "/images/blingram_8.jpg",
+      "/images/blingram_9.jpg",
+      "/images/blingram_10.jpg",
+      "/images/blingram_11.jpg",
+      "/images/blingram_12.jpg",
       "/images/blingram_1.jpg",
       "/images/blingram_2.jpg",
       "/images/blingram_3.jpg",
@@ -596,7 +622,7 @@ const ImageFan = ({ images, accent, projectTitle, openGallery }) => {
 
       {/* 3D Fan Cards */}
       {visibleIndices.map(({ idx, role }) => {
-        const src = images[idx];
+        const { src, poster, isVideo } = getMediaMeta(images[idx]);
         const animStyle = getFanStyle(role);
 
         return (
@@ -631,27 +657,62 @@ const ImageFan = ({ images, accent, projectTitle, openGallery }) => {
               transformOrigin: "bottom center",
             }}
           >
-            <img
-              src={src}
-              alt={`${projectTitle} screenshot ${idx + 1}`}
-              draggable={false}
-              style={{
-                height: "100%",
-                width: "auto",
-                maxWidth: 165,
-                display: "block",
-                objectFit: "cover",
-                borderRadius: 14,
-                border:
-                  role === "center"
-                    ? `1.5px solid ${accent}88`
-                    : "1px solid rgba(255,255,255,0.12)",
-                boxShadow:
-                  role === "center"
-                    ? `0 18px 40px -8px rgba(0,0,0,0.65), 0 0 20px ${accent}33`
-                    : "0 10px 25px rgba(0,0,0,0.35)",
-              }}
-            />
+            {isVideo ? (
+              <video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play?.().catch(() => {});
+                  }
+                }}
+                src={src}
+                poster={poster}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                draggable={false}
+                style={{
+                  height: "100%",
+                  width: "auto",
+                  maxWidth: 165,
+                  display: "block",
+                  objectFit: "cover",
+                  borderRadius: 14,
+                  border:
+                    role === "center"
+                      ? `1.5px solid ${accent}88`
+                      : "1px solid rgba(255,255,255,0.12)",
+                  boxShadow:
+                    role === "center"
+                      ? `0 18px 40px -8px rgba(0,0,0,0.65), 0 0 20px ${accent}33`
+                      : "0 10px 25px rgba(0,0,0,0.35)",
+                }}
+              />
+            ) : (
+              <img
+                src={src}
+                alt={`${projectTitle} screenshot ${idx + 1}`}
+                draggable={false}
+                style={{
+                  height: "100%",
+                  width: "auto",
+                  maxWidth: 165,
+                  display: "block",
+                  objectFit: "cover",
+                  borderRadius: 14,
+                  border:
+                    role === "center"
+                      ? `1.5px solid ${accent}88`
+                      : "1px solid rgba(255,255,255,0.12)",
+                  boxShadow:
+                    role === "center"
+                      ? `0 18px 40px -8px rgba(0,0,0,0.65), 0 0 20px ${accent}33`
+                      : "0 10px 25px rgba(0,0,0,0.35)",
+                }}
+              />
+            )}
           </motion.div>
         );
       })}

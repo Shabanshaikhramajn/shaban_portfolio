@@ -2,6 +2,17 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 
+const getMediaMeta = (item) => {
+  if (item && typeof item === "object") {
+    return {
+      src: item.src,
+      poster: item.poster,
+      isVideo: item.type === "video",
+    };
+  }
+  return { src: item, poster: undefined, isVideo: false };
+};
+
 const ImageGalleryModal = ({
   isOpen,
   images,
@@ -168,31 +179,62 @@ const ImageGalleryModal = ({
           <ChevronLeft size={28} />
         </motion.button>
 
-        {/* Active Screenshot */}
-        <motion.img
-          key={currentIndex}
-          src={images[currentIndex]}
-          alt={`${title || "App"} screenshot ${currentIndex + 1}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            setZoomed((z) => !z);
-          }}
-          initial={{ opacity: 0, scale: 0.9, y: 12 }}
-          animate={{
-            opacity: 1,
-            scale: zoomed ? 1.25 : 1,
-            y: 0,
-          }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          style={{
+        {/* Active Screenshot / Video */}
+        {(() => {
+          const active = getMediaMeta(images[currentIndex]);
+          const sharedStyle = {
             maxWidth: "85%",
             maxHeight: "74vh",
             borderRadius: 18,
-            cursor: zoomed ? "zoom-out" : "zoom-in",
+            cursor: active.isVideo ? "default" : zoomed ? "zoom-out" : "zoom-in",
             boxShadow: "0 25px 70px rgba(0,0,0,0.7)",
             border: "1px solid rgba(255,255,255,0.14)",
-          }}
-        />
+          };
+          if (active.isVideo) {
+            return (
+              <motion.video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play?.().catch(() => {});
+                  }
+                }}
+                key={currentIndex}
+                src={active.src}
+                poster={active.poster}
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                onClick={(e) => e.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                style={sharedStyle}
+              />
+            );
+          }
+          return (
+            <motion.img
+              key={currentIndex}
+              src={active.src}
+              alt={`${title || "App"} screenshot ${currentIndex + 1}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setZoomed((z) => !z);
+              }}
+              initial={{ opacity: 0, scale: 0.9, y: 12 }}
+              animate={{
+                opacity: 1,
+                scale: zoomed ? 1.25 : 1,
+                y: 0,
+              }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              style={sharedStyle}
+            />
+          );
+        })()}
 
         {/* Next Button */}
         <motion.button
@@ -238,32 +280,59 @@ const ImageGalleryModal = ({
             border: "1px solid rgba(255,255,255,0.1)",
           }}
         >
-          {images.map((img, i) => (
-            <motion.img
-              key={i}
-              src={img}
-              alt=""
-              whileHover={{ scale: 1.08, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                setZoomed(false);
-                setCurrentIndex(i);
-              }}
-              style={{
-                width: 48,
-                height: 82,
-                objectFit: "cover",
-                borderRadius: 8,
-                cursor: "pointer",
-                opacity: currentIndex === i ? 1 : 0.5,
-                border:
-                  currentIndex === i
-                    ? "2px solid #3b82f6"
-                    : "2px solid transparent",
-                transition: "opacity 0.2s ease, border-color 0.2s ease",
-              }}
-            />
-          ))}
+          {images.map((img, i) => {
+            const thumb = getMediaMeta(img);
+            const thumbStyle = {
+              width: 48,
+              height: 82,
+              objectFit: "cover",
+              borderRadius: 8,
+              cursor: "pointer",
+              opacity: currentIndex === i ? 1 : 0.5,
+              border:
+                currentIndex === i
+                  ? "2px solid #3b82f6"
+                  : "2px solid transparent",
+              transition: "opacity 0.2s ease, border-color 0.2s ease",
+            };
+            return thumb.isVideo ? (
+              <motion.video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play?.().catch(() => {});
+                  }
+                }}
+                key={i}
+                src={thumb.src}
+                poster={thumb.poster}
+                autoPlay
+                loop
+                muted
+                playsInline
+                whileHover={{ scale: 1.08, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setZoomed(false);
+                  setCurrentIndex(i);
+                }}
+                style={thumbStyle}
+              />
+            ) : (
+              <motion.img
+                key={i}
+                src={thumb.src}
+                alt=""
+                whileHover={{ scale: 1.08, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setZoomed(false);
+                  setCurrentIndex(i);
+                }}
+                style={thumbStyle}
+              />
+            );
+          })}
         </div>
       </motion.div>
     </AnimatePresence>
