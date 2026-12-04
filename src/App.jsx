@@ -31,8 +31,8 @@ function App() {
           <GithubContributions />
           <Skills />
           <About />
-          <Experience />
           <Certifications />
+          <Experience />
           <Contact />
         </main>
         <Footer />
