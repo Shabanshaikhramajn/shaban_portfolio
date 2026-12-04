@@ -19,6 +19,9 @@ import {
   Monitor,
   Globe,
   ChevronDown,
+  Apple,
+  AppWindow,
+  Terminal,
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import work360AttendanceReports from "@/assets/work360_attendance_reports.jpg";
@@ -100,6 +103,7 @@ export const projects = [
       "/images/bellokey_7.jpg",
       "/images/bellokey_1.jpg",
       "/images/bellokey_2.jpg",
+      "/images/bellokey_8.jpg",
     ],
     links: [
       {
@@ -1329,6 +1333,58 @@ const BELLOKEY_ADMIN_SLIDES = [
   },
 ];
 
+const PLATFORM_TAG_META = {
+  "macos": {
+    icon: Apple,
+    className:
+      "bg-gradient-to-r from-slate-300/25 to-slate-500/25 border-slate-300/50 text-slate-100",
+  },
+  "windows": {
+    icon: AppWindow,
+    className:
+      "bg-gradient-to-r from-sky-500/25 to-blue-600/25 border-sky-400/50 text-sky-200",
+  },
+  "linux": {
+    icon: Terminal,
+    className:
+      "bg-gradient-to-r from-amber-500/25 to-orange-600/25 border-amber-400/50 text-amber-200",
+  },
+  "flutter web": {
+    icon: Globe,
+    className:
+      "bg-gradient-to-r from-cyan-500/25 to-blue-500/25 border-cyan-400/50 text-cyan-200",
+  },
+};
+
+const DEFAULT_TAG_META = {
+  icon: null,
+  className: "bg-white/10 border-white/20 text-white/70",
+};
+
+const PlatformTags = ({ tag }) => {
+  if (!tag) return null;
+  const parts = tag.split("·").map((part) => part.trim()).filter(Boolean);
+
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+      {parts.map((part) => {
+        const meta = PLATFORM_TAG_META[part.toLowerCase()] || DEFAULT_TAG_META;
+        const Icon = meta.icon;
+        return (
+          <motion.span
+            key={part}
+            whileHover={{ scale: 1.08, y: -1 }}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide border shadow-sm ${meta.className}`}
+          >
+            {Icon && <Icon size={12} strokeWidth={2.5} />}
+            {part}
+          </motion.span>
+        );
+      })}
+    </div>
+  );
+};
+
 const ProjectShowcase = ({
   badgeIcon: BadgeIcon,
   badgeLabel,
@@ -1461,18 +1517,7 @@ const ProjectShowcase = ({
           <h3 style={{ fontSize: 26, fontWeight: 800, color: "#f8fafc", margin: 0, letterSpacing: "-0.02em" }}>
             {title}
           </h3>
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: 600,
-              color: "rgba(255,255,255,0.55)",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: 999,
-              padding: "2px 9px",
-            }}
-          >
-            {tag}
-          </span>
+          <PlatformTags tag={tag} />
         </div>
 
         <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.65)", marginBottom: 16 }}>
