@@ -1782,7 +1782,7 @@ const Projects = () => {
             }}
           >
             <Sparkles size={14} />
-            Production Portfolio · {liveAppsCount} Apps Live on Stores
+            Production Portfolio · 15+ Apps Live on Stores
           </motion.div>
 
           <h2

@@ -10,6 +10,7 @@ import {
   Smartphone,
   Award,
   Code2,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -20,7 +21,8 @@ import shabanProfessionalPhoto from "@/assets/shaban_professional.jpg";
 const PROFILE_PHOTOS = [shabanProfessionalPhoto, akashPhoto];
 
 // Resume path (Vite / GitHub Pages safe)
-const RESUME_PATH = `${import.meta.env.BASE_URL}resume/shaban_flutter_3y.pdf`;
+const RESUME_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Resume.pdf`;
+const COVER_LETTER_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Cover_Letter.pdf`;
 
 const ROLES = [
   "Senior Flutter Developer",
@@ -111,10 +113,10 @@ const Hero = () => {
     if (section) section.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleDownloadResume = () => {
+  const downloadFile = (href, fileName, title) => {
     const link = document.createElement("a");
-    link.href = RESUME_PATH;
-    link.download = "Shaban_flutter_3y.pdf";
+    link.href = href;
+    link.download = fileName;
     link.rel = "noopener noreferrer";
 
     document.body.appendChild(link);
@@ -122,10 +124,16 @@ const Hero = () => {
     document.body.removeChild(link);
 
     toast({
-      title: "📄 Resume Downloaded",
-      description: "Your resume has been downloaded successfully.",
+      title,
+      description: "Your download has started.",
     });
   };
+
+  const handleDownloadResume = () =>
+    downloadFile(RESUME_PATH, "Shabanali_Shaikh_Resume.pdf", "📄 Resume Downloaded");
+
+  const handleDownloadCoverLetter = () =>
+    downloadFile(COVER_LETTER_PATH, "Shabanali_Shaikh_Cover_Letter.pdf", "✉️ Cover Letter Downloaded");
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -285,6 +293,14 @@ const Hero = () => {
             </Button>
 
             <Button
+              onClick={handleDownloadCoverLetter}
+              variant="outline"
+              className="px-6 py-3 rounded-full flex items-center border-orange-500/50 text-orange-400 hover:bg-orange-500/10 transform transition-transform hover:scale-105"
+            >
+              <FileText className="mr-2 w-4 h-4" /> Cover Letter
+            </Button>
+
+            <Button
               onClick={handleLinkedIn}
               className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full flex items-center shadow-lg shadow-blue-600/25 transform transition-transform hover:scale-105"
             >
@@ -372,7 +388,7 @@ const Hero = () => {
                 <Code2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">8+ Production Apps</p>
+                <p className="text-xs font-bold text-foreground">15+ Production Apps</p>
                 <p className="text-[10px] text-muted-foreground">Play Store & iOS</p>
               </div>
             </motion.div>

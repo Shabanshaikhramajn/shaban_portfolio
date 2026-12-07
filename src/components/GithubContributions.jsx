@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, ChevronLeft, ChevronRight, Flame, ExternalLink } from "lucide-react";
+import contributions2024 from "@/assets/github_contributions_2024.png";
 import contributions2025 from "@/assets/github_contributions_2025.png";
 import contributions2026 from "@/assets/github_contributions_2026.png";
 
 const SLIDES = [
+  {
+    year: 2024,
+    count: 142,
+    image: contributions2024,
+    alt: "GitHub contribution graph showing 142 contributions in 2024",
+  },
   {
     year: 2025,
     count: 253,
