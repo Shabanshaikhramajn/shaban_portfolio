@@ -22,6 +22,11 @@ import {
   Apple,
   AppWindow,
   Terminal,
+  Sun,
+  Moon,
+  Languages,
+  Server,
+  Palette,
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import work360AttendanceReports from "@/assets/work360_attendance_reports.jpg";
@@ -31,6 +36,7 @@ import work360TeamBoard from "@/assets/work360_team_board.jpg";
 import work360Login from "@/assets/work360_login.jpg";
 import bellokeyDashboard from "@/assets/bellokey_dashboard.jpg";
 import bellokeyProperties from "@/assets/bellokey_properties.jpg";
+import bellokeyPricingCalendar from "@/assets/bellokey_pricing_calendar.jpg";
 import bellokeyTeamPerformance from "@/assets/bellokey_team_performance.jpg";
 import bellokeyMarketing from "@/assets/bellokey_marketing.jpg";
 import bellokeyLiveTours from "@/assets/bellokey_live_tours.jpg";
@@ -41,6 +47,13 @@ import bellokeyAdminChatAnalytics from "@/assets/bellokey_admin_chat_analytics.j
 import bellokeyAdminUsers from "@/assets/bellokey_admin_users.jpg";
 import bellokeyAdminSubscriptions from "@/assets/bellokey_admin_subscriptions.jpg";
 import bellokeyAdminReports from "@/assets/bellokey_admin_reports.jpg";
+import dairyAdminLogin from "@/assets/dairy_admin_login.jpg";
+import dairyAdminDashboard from "@/assets/dairy_admin_dashboard.jpg";
+import dairyAdminRiders from "@/assets/dairy_admin_riders.jpg";
+import dairyAdminProducts from "@/assets/dairy_admin_products.jpg";
+import dairyAdminReports from "@/assets/dairy_admin_reports.jpg";
+import dairyAdminSettings from "@/assets/dairy_admin_settings.jpg";
+import dairyAdminDashboardHi from "@/assets/dairy_admin_dashboard_hi.jpg";
 import ImageGalleryModal from "@/components/ui/ImageGalleryModal";
 
 // Videos only load and play while they are on screen (saves data and keeps scrolling smooth).
@@ -323,6 +336,57 @@ export const projects = [
     accent: "#65a30d",
     accentSecondary: "#84cc16",
     accentMuted: "rgba(101,163,13,0.14)",
+  },
+  {
+    title: "Worli Dairy App",
+    subtitle: "Daily Milk Subscription & Delivery · Bengaluru",
+    category: "Delivery & Subscriptions",
+    liveStore: false,
+    icon: "/images/worlidairy_icon.jpg",
+    badge: "Customer + Rider App",
+    description:
+      "A daily milk-subscription app for Bengaluru with one codebase for customers and delivery riders. Customers subscribe to milk and dairy products (daily, alternate days or chosen weekdays), top up a wallet through Razorpay, track every delivery on a calendar, earn streak rewards and offers, and change orders before the 8 PM cutoff. Riders get an optimised route with photo/GPS delivery proof that keeps working offline and syncs later. Backed by a Node.js API on Render and a React admin panel on Netlify.",
+    features: [
+      "Flexible Subscriptions: Daily, Alternate or Pick Days",
+      "Wallet Recharge with Razorpay & Low-Balance Alerts",
+      "Delivery Calendar with Delivered / Skipped / Missed States",
+      "Streak Rewards, Offers & Intro Pricing",
+      "8 PM Order Cutoff & 7 AM Rider Lockout Rules",
+      "Offline-First Rider Route with Sync Queue",
+      "English + Hindi and Light / Dark / System Theme",
+    ],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "BLoC",
+      "SQLite",
+      "Razorpay",
+      "REST API",
+      "Node.js",
+      "Offline-First",
+    ],
+    images: [
+      {
+        type: "video",
+        src: "/images/worlidairy_video_1.mp4",
+        poster: "/images/worlidairy_video_1_poster.jpg",
+      },
+      "/images/worlidairy_1.jpg",
+      "/images/worlidairy_10.jpg",
+      "/images/worlidairy_2.jpg",
+      "/images/worlidairy_4.jpg",
+      "/images/worlidairy_8.jpg",
+      "/images/worlidairy_9.jpg",
+      "/images/worlidairy_5.jpg",
+      "/images/worlidairy_6.jpg",
+      "/images/worlidairy_3.jpg",
+      "/images/worlidairy_7.jpg",
+    ],
+    links: [],
+    githubUrl: "https://github.com/Shabanshaikhramajn/worli_dairy_flutter_app.git",
+    accent: "#3b82f6",
+    accentSecondary: "#22d3ee",
+    accentMuted: "rgba(59,130,246,0.14)",
   },
   {
     title: "Shop App",
@@ -1278,11 +1342,54 @@ const WORK360_SLIDES = [
   },
 ];
 
+const DAIRY_ADMIN_SLIDES = [
+  {
+    title: "Sign In · Dark Theme",
+    caption: "OTP sign-in with a language switch (EN / हिं) and a System / Light / Dark theme switch always one tap away.",
+    image: dairyAdminLogin,
+  },
+  {
+    title: "Today · Live Dashboard",
+    caption: "Deliveries, pending and missed stops, open complaints, route progress refreshed every 5 seconds, and a rider streak leaderboard.",
+    image: dairyAdminDashboard,
+  },
+  {
+    title: "Riders & Routes",
+    caption: "Route builder to add riders, assign customers and reorder every stop in delivery order.",
+    image: dairyAdminRiders,
+  },
+  {
+    title: "Product Catalogue",
+    caption: "Manage dairy and milk products, units and prices; deactivated products stay deliverable for existing subscriptions.",
+    image: dairyAdminProducts,
+  },
+  {
+    title: "Reports · Hindi + Light",
+    caption: "Revenue net of offers, discounts given, deliveries made and the daily not-delivered rate — fully localized with the light theme.",
+    image: dairyAdminReports,
+  },
+  {
+    title: "Settings & Time Machine",
+    caption: "Order cutoff, rider lockout and offline-sync grace, plus a demo time machine that moves the server clock for reviewers.",
+    image: dairyAdminSettings,
+  },
+  {
+    title: "Today · Hindi + Light",
+    caption: "The same live dashboard rendered in Hindi with the light theme — every label, menu and chart is translated.",
+    image: dairyAdminDashboardHi,
+  },
+];
+
 const BELLOKEY_SLIDES = [
   {
     title: "Dashboard Overview",
     caption: "Real-time overview of sales, occupancy, active agents, portfolio value, and growth trends.",
     image: bellokeyDashboard,
+  },
+  {
+    title: "Date-Based Pricing",
+    caption: "Airbnb-style calendar pricing — set peak, weekend, holiday and off-peak rates per date range, with the average nightly rate at a glance.",
+    image: bellokeyPricingCalendar,
   },
   {
     title: "Properties Portfolio",
@@ -1405,6 +1512,8 @@ const ProjectShowcase = ({
   techTags,
   slides,
   liveUrl,
+  links = [],
+  highlights = [],
   altPrefix,
   aspectClass = "aspect-[1351/890]",
   openGallery,
@@ -1534,6 +1643,90 @@ const ProjectShowcase = ({
         <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.65)", marginBottom: 16 }}>
           {description}
         </p>
+
+        {highlights.length > 0 && (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: 10,
+              marginBottom: 16,
+            }}
+          >
+            {highlights.map((h, hi) => {
+              const HIcon = h.icon;
+              const active = h.slide === index;
+              return (
+                <motion.button
+                  key={h.title}
+                  type="button"
+                  onClick={() => {
+                    setPaused(true);
+                    goTo(h.slide);
+                  }}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: hi * 0.07 }}
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  aria-label={`Show ${h.title}`}
+                  style={{
+                    textAlign: "left",
+                    cursor: "pointer",
+                    padding: "12px 14px",
+                    borderRadius: 14,
+                    color: "inherit",
+                    background: active ? "rgba(168,85,247,0.16)" : "rgba(255,255,255,0.04)",
+                    border: `1px solid ${active ? "rgba(168,85,247,0.55)" : "rgba(255,255,255,0.1)"}`,
+                    transition: "background 0.3s, border-color 0.3s",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
+                    <HIcon size={15} color={active ? "#c084fc" : "rgba(255,255,255,0.7)"} />
+                    <span style={{ fontSize: 12.5, fontWeight: 700, color: "#f8fafc" }}>{h.title}</span>
+                  </div>
+                  <p style={{ fontSize: 11.5, lineHeight: 1.5, color: "rgba(255,255,255,0.6)", margin: 0 }}>{h.text}</p>
+                </motion.button>
+              );
+            })}
+          </div>
+        )}
+
+        {links.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+            {links.map((l) => {
+              const LIcon = l.icon;
+              return (
+                <motion.a
+                  key={l.label}
+                  href={l.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ y: -2, scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "7px 13px",
+                    borderRadius: 999,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    color: "#f8fafc",
+                    background: "rgba(255,255,255,0.07)",
+                    border: "1px solid rgba(255,255,255,0.16)",
+                  }}
+                >
+                  <LIcon size={13} />
+                  {l.label}
+                  <ArrowUpRight size={12} />
+                </motion.a>
+              );
+            })}
+          </div>
+        )}
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 18 }}>
           {techTags.map((tagItem) => (
@@ -1672,6 +1865,7 @@ const ProjectShowcase = ({
           </button>
 
           <div
+            className="hidden sm:block"
             style={{
               position: "absolute",
               left: 0,
@@ -1699,6 +1893,11 @@ const ProjectShowcase = ({
             </AnimatePresence>
           </div>
         </motion.div>
+
+        <div className="sm:hidden" style={{ marginTop: 12 }}>
+          <p style={{ color: "#fff", fontSize: 13.5, fontWeight: 700, marginBottom: 2 }}>{activeSlide.title}</p>
+          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, lineHeight: 1.5, margin: 0 }}>{activeSlide.caption}</p>
+        </div>
 
         <div style={{ display: "flex", justifyContent: "center", gap: 7, marginTop: 14 }}>
           {slides.map((slide, i) => (
@@ -1733,6 +1932,7 @@ const CATEGORIES = [
   { id: "Social & Media", label: "Social & Live" },
   { id: "FinTech", label: "FinTech" },
   { id: "E-Commerce", label: "E-Commerce" },
+  { id: "Delivery & Subscriptions", label: "Delivery" },
 ];
 
 const Projects = () => {
@@ -1918,7 +2118,7 @@ const Projects = () => {
           layout
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
             gap: 28,
           }}
         >
@@ -2033,8 +2233,8 @@ const Projects = () => {
               lineHeight: 1.6,
             }}
           >
-            Larger, production back-office systems built solo — a cross-platform desktop HRMS and two
-            Flutter Web consoles, each with its own large, modular codebase. Hover a screenshot to zoom in,
+            Larger, production back-office systems built solo — a cross-platform desktop HRMS, two
+            Flutter Web consoles and a React + Node.js dairy operations platform, each with its own large, modular codebase. Hover a screenshot to zoom in,
             click it to view full screen.
           </p>
         </motion.div>
@@ -2066,19 +2266,51 @@ const Projects = () => {
               setGalleryOpen(true);
             }}
           />
+          <ProjectShowcase
+            cardIndex={1}
+            badgeIcon={Server}
+            badgeLabel="FEATURED FULL-STACK WEB APP"
+            title="Dairy Delivery Admin"
+            tag="React · Node.js · Netlify · Render"
+            description="The operations console for a daily milk-subscription business: live delivery tracking, rider route builder, product catalogue, offers, complaints and revenue reports. A React + TypeScript frontend hosted on Netlify talks to a Node.js + Express + SQLite backend hosted on Render, which also serves the Flutter customer and rider apps. Ships with a System / Light / Dark theme and full English / Hindi localization."
+            techTags={["React 19", "TypeScript", "Vite", "Node.js", "Express", "SQLite", "JWT", "Razorpay", "Netlify", "Render", "i18n", "Dark / Light Theme"]}
+            slides={DAIRY_ADMIN_SLIDES}
+            liveUrl="https://worlireact.netlify.app/"
+            highlights={[
+              { icon: Moon, title: "Dark theme", text: "Deep navy dark mode, remembered per browser.", slide: 0 },
+              { icon: Sun, title: "Light theme", text: "Clean light mode, or follow the system setting.", slide: 4 },
+              { icon: Languages, title: "English + Hindi", text: "Every screen translates instantly, no reload.", slide: 6 },
+              { icon: Palette, title: "Live dashboard", text: "Route progress refreshes every 5 seconds.", slide: 1 },
+            ]}
+            links={[
+              { label: "Admin on Netlify", url: "https://worlireact.netlify.app/", icon: Globe },
+              { label: "API on Render", url: "https://dairy-delivery-api.onrender.com/api/health", icon: Server },
+              { label: "React repo", url: "https://github.com/Shabanshaikhramajn/worli_dairy_admin_react", icon: Github },
+              { label: "Node.js repo", url: "https://github.com/Shabanshaikhramajn/worli_dairy_backend_nodejs", icon: Github },
+              { label: "Flutter app repo", url: "https://github.com/Shabanshaikhramajn/worli_dairy_flutter_app", icon: Github },
+            ]}
+            altPrefix="Dairy Delivery Admin"
+            aspectClass="aspect-[1400/645]"
+            openGallery={(images, imgIndex, galleryTitleText) => {
+              setGalleryImages(images);
+              setSelectedImage(imgIndex);
+              setGalleryTitle(galleryTitleText);
+              setGalleryOpen(true);
+            }}
+          />
         </div>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
             gap: 24,
             marginBottom: 32,
             alignItems: "stretch",
           }}
         >
           <ProjectShowcase
-            cardIndex={1}
+            cardIndex={2}
             badgeIcon={Monitor}
             badgeLabel="FEATURED DESKTOP APPLICATION"
             title="Work360"
@@ -2096,7 +2328,7 @@ const Projects = () => {
             }}
           />
           <ProjectShowcase
-            cardIndex={2}
+            cardIndex={3}
             badgeIcon={Globe}
             badgeLabel="FEATURED ADMIN PLATFORM"
             title="BelloKey Admin"
