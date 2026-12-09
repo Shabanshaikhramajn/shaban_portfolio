@@ -19,7 +19,8 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     const observerOptions = {
       root: null,
@@ -37,13 +38,23 @@ const Header = () => {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
     const sections = ['hero', 'projects', 'about', 'skills', 'experience', 'contact'];
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    // Sections are loaded lazily, so keep looking for any that are not on the page yet.
+    const watched = new Set();
+    const watchSections = () => {
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !watched.has(id)) {
+          watched.add(id);
+          observer.observe(el);
+        }
+      });
+      return watched.size === sections.length;
+    };
+    const poll = watchSections() ? null : setInterval(() => { if (watchSections()) clearInterval(poll); }, 500);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      if (poll) clearInterval(poll);
       observer.disconnect();
     };
   }, []);
@@ -75,7 +86,7 @@ const Header = () => {
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/80 backdrop-blur-lg shadow-lg border-b border-border'
+          ? 'bg-background md:bg-background/80 md:backdrop-blur-lg shadow-lg border-b border-border'
           : 'bg-transparent'
       }`}
     >
@@ -180,7 +191,7 @@ const Header = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden bg-background/95 backdrop-blur-md rounded-lg mt-2 border border-border shadow-lg"
+              className="md:hidden overflow-hidden bg-background/95 md:backdrop-blur-md rounded-lg mt-2 border border-border shadow-lg"
             >
               <div className="py-2 px-2">
                 {navItems.map((item) => (

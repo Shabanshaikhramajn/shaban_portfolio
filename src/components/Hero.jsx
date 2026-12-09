@@ -235,7 +235,7 @@ const Hero = () => {
           {/* Interactive Live Store Apps Dock */}
           <motion.div
             variants={itemVariants}
-            className="mb-7 p-3.5 rounded-2xl bg-muted/60 border border-border backdrop-blur-md max-w-xl mx-auto lg:mx-0"
+            className="mb-7 p-3.5 rounded-2xl bg-muted/60 border border-border md:backdrop-blur-md max-w-xl mx-auto lg:mx-0"
           >
             <div className="flex items-center justify-between mb-2.5 px-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -262,7 +262,7 @@ const Hero = () => {
                   }
                   className="group cursor-pointer flex items-center gap-2.5 p-2 rounded-xl bg-card/70 hover:bg-card border border-border/70 hover:border-blue-500/50 transition-all"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={app.icon}
                     alt={app.name}
                     className="w-9 h-9 rounded-lg object-cover shrink-0 shadow-md"
@@ -350,7 +350,7 @@ const Hero = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-orange-400/20 via-transparent to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
               <AnimatePresence mode="sync">
-                <motion.img
+                <motion.img fetchpriority="high" decoding="async"
                   key={photoIndex}
                   src={PROFILE_PHOTOS[photoIndex]}
                   alt="Shaban Shaikh"
@@ -367,7 +367,7 @@ const Hero = () => {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-4 sm:-left-8 top-8 bg-card/90 backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
+              className="absolute -left-3 sm:-left-8 top-3 sm:top-8 bg-card/95 md:bg-card/90 md:backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
             >
               <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400">
                 <Award className="w-5 h-5" />
@@ -382,7 +382,7 @@ const Hero = () => {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-3 sm:-right-6 bottom-10 bg-card/90 backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
+              className="absolute -right-2 sm:-right-6 bottom-3 sm:bottom-10 bg-card/95 md:bg-card/90 md:backdrop-blur-md border border-border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 z-20"
             >
               <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <Code2 className="w-5 h-5" />

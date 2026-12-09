@@ -43,6 +43,21 @@ import bellokeyAdminSubscriptions from "@/assets/bellokey_admin_subscriptions.jp
 import bellokeyAdminReports from "@/assets/bellokey_admin_reports.jpg";
 import ImageGalleryModal from "@/components/ui/ImageGalleryModal";
 
+// Videos only load and play while they are on screen (saves data and keeps scrolling smooth).
+const playWhenVisible = (el) => {
+  if (!el || el.__observed) return;
+  el.__observed = true;
+  el.muted = true;
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) el.play?.().catch(() => {});
+      else el.pause?.();
+    },
+    { threshold: 0.25 }
+  );
+  io.observe(el);
+};
+
 const PlayStoreIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
     <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
@@ -663,19 +678,13 @@ const ImageFan = ({ images, accent, projectTitle, openGallery }) => {
           >
             {isVideo ? (
               <video
-                ref={(el) => {
-                  if (el) {
-                    el.muted = true;
-                    el.play?.().catch(() => {});
-                  }
-                }}
+                ref={playWhenVisible}
                 src={src}
                 poster={poster}
-                autoPlay
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 draggable={false}
                 style={{
                   height: "100%",
@@ -695,7 +704,7 @@ const ImageFan = ({ images, accent, projectTitle, openGallery }) => {
                 }}
               />
             ) : (
-              <img
+              <img loading="lazy" decoding="async"
                 src={src}
                 alt={`${projectTitle} screenshot ${idx + 1}`}
                 draggable={false}
@@ -853,6 +862,8 @@ const ProjectCard = ({ project, index, openGallery }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 8,
           padding: "14px 20px 0",
           zIndex: 10,
         }}
@@ -974,7 +985,7 @@ const ProjectCard = ({ project, index, openGallery }) => {
                 background: "#0f172a",
               }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={project.icon}
                 alt={`${project.title} icon`}
                 style={{
@@ -1565,7 +1576,7 @@ const ProjectShowcase = ({
         >
           <div className={`relative w-full ${aspectClass} overflow-hidden`}>
             <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.img
+              <motion.img loading="lazy" decoding="async"
                 key={activeSlide.title}
                 src={activeSlide.image}
                 alt={`${altPrefix} — ${activeSlide.title}`}

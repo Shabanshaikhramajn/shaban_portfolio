@@ -2,9 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+html {
   scroll-behavior: smooth;
 }
+
+/* Background glows: static on phones, a slow GPU-only drift on large screens. */
+.bg-glow { position: absolute; border-radius: 9999px; }
+.bg-glow-a { top: -15%; left: -15%; width: 55%; height: 55%; }
+.bg-glow-b { bottom: -20%; right: -15%; width: 65%; height: 65%; }
+.bg-glow-c { top: 15%; right: 5%; width: 40%; height: 40%; }
+@keyframes bg-drift-a { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(90px, 50px, 0); } }
+@keyframes bg-drift-b { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-80px, -60px, 0); } }
+@keyframes bg-drift-c { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-40px, 50px, 0); } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .bg-glow { will-change: transform; }
+  .bg-glow-a { animation: bg-drift-a 40s ease-in-out infinite; }
+  .bg-glow-b { animation: bg-drift-b 50s ease-in-out infinite; }
+  .bg-glow-c { animation: bg-drift-c 36s ease-in-out infinite; }
+}
+
+/* Stop looping decorative animations for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* No sideways scrolling on phones, and no accidental text inflation. */
+html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+img, video { max-width: 100%; }
 
 body {
   @apply bg-background text-foreground;

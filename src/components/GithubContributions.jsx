@@ -88,7 +88,7 @@ const GithubContributions = () => {
           transition={{ duration: 0.6 }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-5 sm:p-7 shadow-lg"
+          className="relative bg-card/80 md:backdrop-blur-sm border border-border rounded-2xl p-5 sm:p-7 shadow-lg"
         >
           {/* Stat + caption row, swaps per slide */}
           <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
@@ -131,7 +131,7 @@ const GithubContributions = () => {
           <div className="relative rounded-xl bg-[#0d1117] border border-border/50 overflow-hidden">
             <div className="relative w-full aspect-[986/243] overflow-hidden">
               <AnimatePresence initial={false} custom={direction} mode="wait">
-                <motion.img
+                <motion.img loading="lazy" decoding="async"
                   key={active.year}
                   src={active.image}
                   alt={active.alt}

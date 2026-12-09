@@ -70,7 +70,7 @@ const FeatureCard = ({ feature, index }) => {
       transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{ scale: 1.04, y: -8 }}
       whileTap={{ scale: 0.97 }}
-      className="relative bg-card/80 hover:bg-card hover:border-blue-500/50 backdrop-blur-sm p-5 lg:p-6 rounded-xl border border-border transition-colors duration-300 shadow-lg hover:shadow-blue-500/20 group overflow-hidden cursor-default"
+      className="relative bg-card/80 hover:bg-card hover:border-blue-500/50 md:backdrop-blur-sm p-5 lg:p-6 rounded-xl border border-border transition-colors duration-300 shadow-lg hover:shadow-blue-500/20 group overflow-hidden cursor-default"
     >
       {/* Cursor-tracked spotlight */}
       <div
@@ -220,7 +220,7 @@ const About = () => {
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
               className="relative"
             >
-              <motion.img
+              <motion.img loading="lazy" decoding="async"
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 className="relative w-full max-h-[520px] object-cover rounded-2xl shadow-2xl shadow-blue-500/20 border border-white/10"
@@ -234,7 +234,7 @@ const About = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 whileHover={{ scale: 1.06 }}
-                className="absolute -bottom-5 -left-5 bg-card/95 backdrop-blur-md border border-border rounded-xl px-5 py-3 shadow-xl flex items-center gap-3"
+                className="absolute -bottom-5 -left-5 bg-card/95 md:backdrop-blur-md border border-border rounded-xl px-5 py-3 shadow-xl flex items-center gap-3"
                 style={{ transform: "translateZ(40px)" }}
               >
                 <motion.div

@@ -88,7 +88,7 @@ const CertCard = ({ cert, index, onView }) => {
       transition={{ duration: 0.6, delay: index * 0.12 }}
       whileHover={{ y: -6 }}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="group relative bg-card/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden shadow-lg hover:shadow-blue-500/20 hover:border-blue-500/40 transition-[box-shadow,border-color] duration-300 flex flex-col"
+      className="group relative bg-card/80 md:backdrop-blur-sm border border-border rounded-2xl overflow-hidden shadow-lg hover:shadow-blue-500/20 hover:border-blue-500/40 transition-[box-shadow,border-color] duration-300 flex flex-col"
     >
       <div
         className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -105,7 +105,7 @@ const CertCard = ({ cert, index, onView }) => {
           aria-label={`View ${cert.title} certificate full size`}
           className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-border/60 bg-white cursor-zoom-in"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={cert.image}
             alt={cert.alt}
             className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
@@ -114,7 +114,7 @@ const CertCard = ({ cert, index, onView }) => {
             <motion.span
               initial={{ opacity: 0, scale: 0.8 }}
               whileHover={{ scale: 1.08 }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur-sm"
+              className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 text-white text-xs font-semibold md:backdrop-blur-sm"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               View Certificate

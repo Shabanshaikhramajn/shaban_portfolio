@@ -104,7 +104,7 @@ const ExperienceCard = ({ exp, index }) => {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: index * 0.1 }}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="group relative bg-card/80 backdrop-blur-sm p-6 lg:p-8 rounded-xl border border-border hover:border-blue-500/60 transition-[border-color,box-shadow] duration-300 shadow-lg hover:shadow-blue-500/20 overflow-hidden"
+        className="group relative bg-card/80 md:backdrop-blur-sm p-6 lg:p-8 rounded-xl border border-border hover:border-blue-500/60 transition-[border-color,box-shadow] duration-300 shadow-lg hover:shadow-blue-500/20 overflow-hidden"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"

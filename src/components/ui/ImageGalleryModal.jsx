@@ -216,7 +216,7 @@ const ImageGalleryModal = ({
             );
           }
           return (
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               key={currentIndex}
               src={active.src}
               alt={`${title || "App"} screenshot ${currentIndex + 1}`}
@@ -319,7 +319,7 @@ const ImageGalleryModal = ({
                 style={thumbStyle}
               />
             ) : (
-              <motion.img
+              <motion.img loading="lazy" decoding="async"
                 key={i}
                 src={thumb.src}
                 alt=""

@@ -90,7 +90,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative overflow-hidden bg-card/80 backdrop-blur-sm border border-border rounded-2xl shadow-lg p-5 sm:p-6 lg:p-7"
+          className="relative overflow-hidden bg-card/80 md:backdrop-blur-sm border border-border rounded-2xl shadow-lg p-5 sm:p-6 lg:p-7"
         >
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-transparent" />
 

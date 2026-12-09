@@ -126,7 +126,7 @@ const Skills = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
               whileHover={{ y: -4 }}
-              className="relative overflow-hidden bg-card/80 backdrop-blur-sm p-3.5 lg:p-4 rounded-xl border border-border hover:border-blue-500/50 transition-all duration-300 shadow-md hover:shadow-blue-500/10 group"
+              className="relative overflow-hidden bg-card/80 md:backdrop-blur-sm p-3.5 lg:p-4 rounded-xl border border-border hover:border-blue-500/50 transition-all duration-300 shadow-md hover:shadow-blue-500/10 group"
             >
               <div
                 className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${group.color} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500`}

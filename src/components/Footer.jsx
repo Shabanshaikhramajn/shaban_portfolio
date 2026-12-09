@@ -37,7 +37,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-muted/50 backdrop-blur-sm border-t border-border pt-10 lg:pt-12 pb-6 px-4 sm:px-6 lg:px-8">
+    <footer className="relative bg-muted/50 md:backdrop-blur-sm border-t border-border pt-10 lg:pt-12 pb-6 px-4 sm:px-6 lg:px-8">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
       <div className="container mx-auto max-w-6xl">
