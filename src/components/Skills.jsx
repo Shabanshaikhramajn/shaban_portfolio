@@ -88,7 +88,7 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-10 lg:py-14 px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="py-6 lg:py-8 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
         {/* Heading */}
         <motion.div

@@ -237,9 +237,13 @@ export const projects = [
     ],
     technologies: ["Flutter", "Dart", "Firebase", "REST API", "Provider", "WebSockets"],
     images: [
-      "/images/kobo_dashboard.jpeg",
-      "/images/kobo_login.jpeg",
-      "/images/kobo_sendmoney.jpeg",
+      "/images/kobotrade_1.webp",
+      "/images/kobotrade_2.webp",
+      "/images/kobotrade_3.webp",
+      "/images/kobotrade_4.webp",
+      "/images/kobotrade_5.webp",
+      "/images/kobotrade_6.webp",
+      "/images/kobotrade_7.webp",
     ],
     links: [
       {
@@ -276,9 +280,11 @@ export const projects = [
     ],
     technologies: ["Flutter", "Dart", "BLoC", "GetX", "REST API", "Apple/Google Pay"],
     images: [
-      "/images/som_register.jpeg",
-      "/images/som_send.jpeg",
-      "/images/som_benefi.jpeg",
+      "/images/somremit_1.webp",
+      "/images/somremit_2.webp",
+      "/images/somremit_3.webp",
+      "/images/somremit_4.webp",
+      "/images/somremit_5.webp",
     ],
     links: [
       {
@@ -1962,7 +1968,7 @@ const Projects = () => {
   }, [selectedCategory]);
 
   return (
-    <section id="projects" style={{ padding: "36px 16px 64px" }}>
+    <section id="projects" style={{ padding: "16px 16px 24px" }}>
       <div style={{ maxWidth: 1160, margin: "0 auto" }}>
         {/* Section Header */}
         <motion.div
@@ -1970,7 +1976,7 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: "center", marginBottom: 40 }}
+          style={{ textAlign: "center", marginBottom: 20 }}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -2016,7 +2022,7 @@ const Projects = () => {
               color: "hsl(var(--muted-foreground))",
               fontSize: 15.5,
               maxWidth: 620,
-              margin: "0 auto 28px",
+              margin: "0 auto 16px",
               lineHeight: 1.6,
             }}
           >
@@ -2119,7 +2125,7 @@ const Projects = () => {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
-            gap: 28,
+            gap: 16,
           }}
         >
           <AnimatePresence mode="popLayout">
@@ -2144,7 +2150,7 @@ const Projects = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            style={{ display: "flex", justifyContent: "center", marginTop: 36, marginBottom: 56 }}
+            style={{ display: "flex", justifyContent: "center", marginTop: 18, marginBottom: 24 }}
           >
             <motion.button
               whileHover={{ scale: 1.05, y: -2 }}
@@ -2183,7 +2189,7 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: "center", margin: hasMoreApps ? "0 0 36px" : "56px 0 36px" }}
+          style={{ textAlign: "center", margin: hasMoreApps ? "0 0 18px" : "24px 0 18px" }}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -2243,8 +2249,8 @@ const Projects = () => {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr",
-            gap: 24,
-            marginBottom: 24,
+            gap: 16,
+            marginBottom: 16,
           }}
         >
           <ProjectShowcase
@@ -2304,8 +2310,8 @@ const Projects = () => {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
-            gap: 24,
-            marginBottom: 32,
+            gap: 16,
+            marginBottom: 20,
             alignItems: "stretch",
           }}
         >

@@ -58,7 +58,7 @@ const GithubContributions = () => {
   return (
     <section
       id="github-contributions"
-      className="py-4 lg:py-16 px-4 sm:px-6 lg:px-8"
+      className="py-3 lg:py-8 px-4 sm:px-6 lg:px-8"
     >
       <div className="container mx-auto max-w-5xl">
         {/* Heading */}
@@ -67,7 +67,7 @@ const GithubContributions = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 lg:mb-14"
+          className="text-center mb-6 lg:mb-8"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">

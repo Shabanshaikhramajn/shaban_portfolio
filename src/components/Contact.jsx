@@ -54,7 +54,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-10 lg:py-14 px-4 sm:px-6 lg:px-8 bg-background">
+    <section id="contact" className="py-6 lg:py-8 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

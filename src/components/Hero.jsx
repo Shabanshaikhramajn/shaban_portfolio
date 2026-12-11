@@ -68,7 +68,126 @@ const LIVE_STORE_APPS = [
     appStoreUrl: "https://apps.apple.com/us/app/somremit/id6677023765",
     color: "#06b6d4",
   },
+  // Added from Play Store links. icon files go in /public/images as <name>_icon.png; until a file exists the card shows a coloured initial tile.
+  { name: "UniqueBMoney", tag: "Money Transfer", icon: "/images/uniquebmoney_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.UniqueBMoney&hl=en_IN", color: "#f59e0b" },
+  { name: "SuperTransfer", tag: "Money Transfer", icon: "/images/supertransfer_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.SuperTransfer&hl=en_IN", color: "#ef4444" },
+  { name: "ClinicalTrac", tag: "Healthcare", icon: "/images/clinicaltrac_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.clinicaltrac.app&hl=en_IN", color: "#14b8a6" },
+  { name: "TayoSend", tag: "Money Transfer", icon: "/images/tayosend_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.TayoSend&hl=en_IN", color: "#6366f1" },
+  { name: "TassaPay", tag: "Money Transfer", icon: "/images/tassapay_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.tassapay&hl=en_IN", color: "#ec4899" },
+  { name: "MoneyGoGo", tag: "Money Transfer", icon: "/images/moneygogo_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.remit.MoneyGoGo&hl=en_IN", color: "#22c55e" },
+  { name: "VRemit", tag: "Remittance", icon: "/images/vremit_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.VRemit&hl=en_IN", color: "#0ea5e9" },
+  { name: "IfePay", tag: "Remittance", icon: "/images/ifepay_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.remit.IfePay&hl=en_IN", color: "#a855f7" },
+  { name: "PayQuick", tag: "Payments", icon: "/images/payquick_icon.png", playUrl: "https://play.google.com/store/apps/details?id=com.org.payquick&hl=en_IN", color: "#f97316" },
 ];
+
+const StoreAppCard = ({ app, index }) => {
+  const [iconFailed, setIconFailed] = useState(false);
+  const showIcon = app.icon && !iconFailed;
+  return (
+    <motion.a
+      href={app.playUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${app.name} on Google Play`}
+      initial={{ opacity: 0, y: 22, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -14, scale: 0.95, transition: { duration: 0.28, delay: index * 0.03 } }}
+      transition={{ duration: 0.45, delay: 0.12 + index * 0.09, ease: "easeOut" }}
+      whileHover={{ y: -4, scale: 1.04 }}
+      whileTap={{ scale: 0.97 }}
+      className="group flex items-center gap-2.5 p-2 rounded-xl bg-card/70 hover:bg-card border border-border/70 hover:border-blue-500/50 transition-colors no-underline min-w-0"
+    >
+      {showIcon ? (
+        <img
+          src={app.icon}
+          alt={app.name}
+          onError={() => setIconFailed(true)}
+          decoding="async"
+          className="w-9 h-9 rounded-lg object-cover shrink-0 shadow-md"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="w-9 h-9 rounded-lg shrink-0 shadow-md flex items-center justify-center text-sm font-extrabold text-white"
+          style={{ background: `linear-gradient(135deg, ${app.color}, ${app.color}99)` }}
+        >
+          {app.name.charAt(0)}
+        </span>
+      )}
+      <div className="min-w-0 text-left">
+        <p className="text-xs font-bold text-foreground truncate group-hover:text-blue-400 transition-colors">
+          {app.name}
+        </p>
+        <p className="text-[10px] text-muted-foreground truncate">{app.tag}</p>
+      </div>
+    </motion.a>
+  );
+};
+
+const APPS_PER_SLOT = 4;
+const SLOT_INTERVAL_MS = 3800;
+
+// Groups apps into slots of 4; the last slot is topped up from the start so it is never half empty.
+const buildSlots = (apps) => {
+  const slots = [];
+  for (let i = 0; i < apps.length; i += APPS_PER_SLOT) {
+    const slot = apps.slice(i, i + APPS_PER_SLOT);
+    for (let k = 0; slot.length < APPS_PER_SLOT; k++) slot.push(apps[k % apps.length]);
+    slots.push(slot);
+  }
+  return slots;
+};
+
+const StoreAppsSlider = () => {
+  const slots = React.useMemo(() => buildSlots(LIVE_STORE_APPS), []);
+  const [slot, setSlot] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setInterval(() => setSlot((v) => (v + 1) % slots.length), SLOT_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [paused, slots.length]);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+    >
+      {/* fixed height so the box never jumps: 2 rows on phones, 1 row from sm up */}
+      <div className="relative overflow-hidden h-[7.6rem] sm:h-[3.7rem]">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slot}
+            className="absolute inset-0 grid grid-cols-2 sm:grid-cols-4 gap-2.5 content-start"
+          >
+            {slots[slot].map((app, i) => (
+              <StoreAppCard key={`${slot}-${app.name}`} app={app} index={i} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="flex justify-center gap-1.5 mt-2.5" role="tablist" aria-label="App slots">
+        {slots.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={i === slot}
+            aria-label={`Show apps ${i * APPS_PER_SLOT + 1} to ${Math.min((i + 1) * APPS_PER_SLOT, LIVE_STORE_APPS.length)}`}
+            onClick={() => setSlot(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === slot ? "w-5 bg-blue-500" : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Hero = () => {
   const { toast } = useToast();
@@ -160,7 +279,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="min-h-[88vh] flex items-center px-4 sm:px-6 md:px-16 lg:px-24 pt-24 pb-12 bg-transparent transition-colors overflow-hidden"
+      className="min-h-[70vh] flex items-center px-4 sm:px-6 md:px-16 lg:px-24 pt-24 pb-6 bg-transparent transition-colors overflow-hidden"
     >
       <motion.div
         variants={containerVariants}
@@ -251,33 +370,7 @@ const Hero = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {LIVE_STORE_APPS.map((app) => (
-                <motion.div
-                  key={app.name}
-                  whileHover={{ y: -4, scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() =>
-                    window.open(app.playUrl, "_blank", "noopener,noreferrer")
-                  }
-                  className="group cursor-pointer flex items-center gap-2.5 p-2 rounded-xl bg-card/70 hover:bg-card border border-border/70 hover:border-blue-500/50 transition-all"
-                >
-                  <img loading="lazy" decoding="async"
-                    src={app.icon}
-                    alt={app.name}
-                    className="w-9 h-9 rounded-lg object-cover shrink-0 shadow-md"
-                  />
-                  <div className="min-w-0 text-left">
-                    <p className="text-xs font-bold text-foreground truncate group-hover:text-blue-400 transition-colors">
-                      {app.name}
-                    </p>
-                    <p className="text-[10px] text-muted-foreground truncate">
-                      {app.tag}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <StoreAppsSlider />
           </motion.div>
 
           {/* CTA BUTTONS */}

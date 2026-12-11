@@ -171,7 +171,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-10 lg:py-14 px-4 sm:px-6 lg:px-8 bg-muted/50"
+      className="py-6 lg:py-8 px-4 sm:px-6 lg:px-8 bg-muted/50"
     >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
