@@ -11,27 +11,39 @@ import { Briefcase, MapPin, Calendar, ChevronDown } from "lucide-react";
 const experiences = [
   {
     role: "Flutter Developer",
+    company: "THC FZE (UAE)",
+    location: "Remote",
+    duration: "August 2026 – Present",
+    responsibilities: [
+      "Developed cross-platform applications for iOS, Android, Web, macOS and Windows using Flutter.",
+      "Implemented features including AI integrations, WebSockets, live streaming, voice and video calling.",
+      "Followed Agile/Scrum methodologies, participating in sprint planning and daily stand-ups.",
+      "Managed application builds, testing and production releases using Fastlane, Codemagic, Firebase App Distribution and Shorebird, including app store deployments and updates.",
+    ],
+  },
+  {
+    role: "Flutter Developer",
     company: "Calyx Solutions UK Ltd",
-    location: "Rajarampuri, Kolhapur",
+    location: "Kolhapur",
     duration: "June 2025 – July 2026 (1 Year 1 Month)",
     responsibilities: [
-      "Developed international payments mobile applications with high-level security and Firebase push notifications.",
+      "Engineered 15+ international payment applications with end-to-end encryption, biometric authentication and Firebase push notifications, serving customers across the UK and Europe.",
+      "Reviewed developers' pull requests and managed production releases, ensuring store-ready deployments.",
+      "Interacted directly with clients and collaborated with QA, UI/UX designers and backend teams in an Agile/Scrum workflow with Jira to deliver well-tested features on schedule.",
+      "Implemented unit, widget and integration tests to validate application functionality and improve code reliability.",
       "Integrated multiple payment gateways including Payceller, AccessMS, Volume and TrustPayments.",
-      "Integrated Firebase Authentication and Cloud Firestore for real-time database operations",
-      "Collaborated closely with backend and integration teams to ensure smooth delivery and improved app reliability.",
-      "Managed app deployment processes and optimized applications for better performance",
     ],
   },
   {
     role: "Mobile Application Developer",
     company: "Quantum Infotech Private Ltd",
-    location: "Kadamwadi, Kolhapur",
-    duration: "March 2023 - June 2025 (2 Year 3 Months)",
+    location: "Kolhapur",
+    duration: "December 2021 – June 2025 (3 Years 6 Months)",
     responsibilities: [
-      "Built and maintained multiple cross-platform mobile apps with clean and scalable architecture.",
-      "Implemented Provider, Bloc and GetX for state management across complex applications.",
-      "Worked directly with clients to gather requirements, plan features and deliver aligned solutions.",
-      "Contributed to code reviews, debugging and architecting reusable components.",
+      "Built and maintained 9+ cross-platform mobile applications on Clean Architecture across multiple projects.",
+      "Worked across native Android (Kotlin), native iOS (Swift) and cross-platform React Native applications.",
+      "Worked with Node.js and Python backends, with MongoDB and PostgreSQL databases.",
+      "Led a small app development team, overseeing delivery across multiple projects.",
     ],
   },
 ];
@@ -224,7 +236,7 @@ const Experience = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto rounded-full" />
           <p className="text-muted-foreground mt-4">
-            Total Experience: <span className="text-cyan-400 font-semibold">3+ Years</span>
+            Total Experience: <span className="text-cyan-400 font-semibold">5+ Years</span>
           </p>
         </motion.div>
 

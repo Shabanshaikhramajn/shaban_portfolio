@@ -25,7 +25,7 @@ const RESUME_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Resume.p
 const COVER_LETTER_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Cover_Letter.pdf`;
 
 const ROLES = [
-  "Senior Flutter Developer",
+  "Flutter Developer",
   "Cross-Platform Mobile Architect",
   "AI & FinTech App Specialist",
   "iOS & Android Store Publisher",
@@ -466,7 +466,7 @@ const Hero = () => {
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">3+ Years</p>
+                <p className="text-xs font-bold text-foreground">5+ Years</p>
                 <p className="text-[10px] text-muted-foreground">Flutter Experience</p>
               </div>
             </motion.div>

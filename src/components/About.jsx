@@ -287,7 +287,7 @@ const About = () => {
                 Flutter Developer
               </span>{" "}
               with over{" "}
-              <span className="text-cyan-400 font-semibold">3+ years</span> of
+              <span className="text-cyan-400 font-semibold">5+ years</span> of
               professional experience in building high-quality mobile and web
               applications.
             </p>
@@ -295,7 +295,7 @@ const About = () => {
             <p className="text-base sm:text-lg lg:text-lg text-muted-foreground leading-relaxed">
               I have worked with organizations such as{" "}
               <span className="text-blue-400 font-semibold">
-                Calyx Solutions Pvt. Ltd and Quantum Infotech
+                THC FZE, Calyx Solutions UK Ltd and Quantum Infotech
               </span>{" "}
               as well as independently as a freelancer, delivering scalable
               Flutter solutions across multiple domains.
