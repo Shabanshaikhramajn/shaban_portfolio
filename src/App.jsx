@@ -38,8 +38,8 @@ function App() {
   return (
     <ThemeProviderWrapper defaultTheme="dark" storageKey="vite-ui-theme">
       <Helmet>
-        <title>Shaban shaikh - Flutter Developer Portfolio</title>
-        <meta name="description" content="Professional portfolio of Shaban shaikh, a Flutter developer with 1 year experience at Asecnsify Technology Kolhapur. Specialized in Flutter web and app development, Firebase, and Cloudinary." />
+        <title>Shabanali Shaikh | Flutter Developer Portfolio (5+ Years Experience)</title>
+        <meta name="description" content="Portfolio of Shabanali Shaikh, a Flutter developer with 5+ years of experience building production iOS, Android, web and desktop apps for FinTech, social, real estate and enterprise clients. Currently at THC FZE." />
       </Helmet> 
       <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
         <AnimatedBackground />

@@ -25,7 +25,7 @@ const RESUME_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Resume.p
 const COVER_LETTER_PATH = `${import.meta.env.BASE_URL}resume/Shabanali_Shaikh_Cover_Letter.pdf`;
 
 const ROLES = [
-  "Flutter Developer",
+  "Flutter Developer · 5+ Years Experience",
   "Cross-Platform Mobile Architect",
   "AI & FinTech App Specialist",
   "iOS & Android Store Publisher",
@@ -335,9 +335,9 @@ const Hero = () => {
             variants={itemVariants}
             className="text-gray-700 dark:text-slate-300 max-w-xl mb-4 leading-relaxed mx-auto lg:mx-0 text-sm sm:text-base"
           >
-            I specialize in building high-performance, scalable, and visually
-            engaging mobile & web applications using <b>Flutter</b>, with deep
-            expertise in <b>BLoC</b>, <b>Provider</b>, <b>GetX</b>, and{" "}
+            With <b>5+ years of experience</b>, I specialize in building
+            high-performance, scalable, and visually engaging mobile & web
+            applications using <b>Flutter</b>, with deep expertise in <b>BLoC</b>, <b>Provider</b>, <b>GetX</b>, and{" "}
             <b>Riverpod</b>.
           </motion.p>
 
