@@ -1322,6 +1322,12 @@ const ProjectCard = ({ project, index, openGallery }) => {
 
 const WORK360_SLIDES = [
   {
+    title: "Live Walkthrough",
+    caption: "Screen recording of the Work360 macOS client — sign in, attendance reports, company policies and personal performance.",
+    video: "/images/work360_video.mp4",
+    poster: "/images/work360_video_poster.jpg",
+  },
+  {
     title: "Sign In",
     caption: "Secure authentication screen for the Work360 desktop client.",
     image: work360Login,
@@ -1386,7 +1392,41 @@ const DAIRY_ADMIN_SLIDES = [
   },
 ];
 
+const LOAN_EMI_SLIDES = [
+  {
+    title: "EMI Calculator",
+    caption: "Loan amount, rate and tenure with synced sliders, quick-start presets, and an animated principal-vs-interest donut with the full yearly repayment schedule.",
+    image: "/images/loanemi_1_calculator.webp",
+  },
+  {
+    title: "Monthly Schedule",
+    caption: "Switch the repayment schedule between yearly and monthly views — principal, interest and closing balance for every instalment.",
+    image: "/images/loanemi_2_monthly.webp",
+  },
+  {
+    title: "Dark Theme",
+    caption: "Light and dark themes, defaulting to the operating system setting and remembered between visits.",
+    image: "/images/loanemi_3_dark.webp",
+  },
+  {
+    title: "English / Hindi",
+    caption: "A typed localization system with live English and Hindi switching, including locale-aware number formatting.",
+    image: "/images/loanemi_4_hindi.webp",
+  },
+  {
+    title: "Calculation History",
+    caption: "Every calculation is saved automatically — search, filter by method, reuse an entry, delete with undo, or clear all.",
+    image: "/images/loanemi_5_history.webp",
+  },
+];
+
 const BELLOKEY_SLIDES = [
+  {
+    title: "Bello AI Walkthrough",
+    caption: "Live screen recording of the portal's Bello AI assistant — ask for lead performance and commissions in plain language, then create a listing conversationally with a map location picker and photo upload.",
+    video: "/images/bellokey_dev_video.mp4",
+    poster: "/images/bellokey_dev_video_poster.jpg",
+  },
   {
     title: "Dashboard Overview",
     caption: "Real-time overview of sales, occupancy, active agents, portfolio value, and growth trends.",
@@ -1461,17 +1501,17 @@ const PLATFORM_TAG_META = {
   "macos": {
     icon: Apple,
     className:
-      "bg-gradient-to-r from-slate-300/25 to-slate-500/25 border-slate-300/50 text-slate-100",
+      "bg-gradient-to-r from-pink-500/30 to-fuchsia-500/30 border-pink-400/60 text-pink-200 shadow-pink-500/30",
   },
   "windows": {
     icon: AppWindow,
     className:
-      "bg-gradient-to-r from-sky-500/25 to-blue-600/25 border-sky-400/50 text-sky-200",
+      "bg-gradient-to-r from-sky-500/35 to-blue-600/35 border-sky-400/60 text-sky-100 shadow-sky-500/30",
   },
   "linux": {
     icon: Terminal,
     className:
-      "bg-gradient-to-r from-amber-500/25 to-orange-600/25 border-amber-400/50 text-amber-200",
+      "bg-gradient-to-r from-yellow-400/30 to-orange-500/30 border-yellow-400/60 text-yellow-200 shadow-yellow-500/30",
   },
   "flutter web": {
     icon: Globe,
@@ -1537,16 +1577,22 @@ const ProjectShowcase = ({
     setIndex((nextIndex + total) % total);
   };
 
+  const activeSlide = slides[index];
+  const activeIsVideo = Boolean(activeSlide.video);
+
+  // Image slides rotate on a timer; a video slide plays through, then moves on when it ends.
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || activeIsVideo) return undefined;
     const timer = setInterval(() => {
       setDirection(1);
       setIndex((prev) => (prev + 1) % total);
     }, 4500);
     return () => clearInterval(timer);
-  }, [paused, total]);
+  }, [paused, total, activeIsVideo]);
 
-  const activeSlide = slides[index];
+  const galleryItems = slides.map((s) =>
+    s.video ? { type: "video", src: s.video, poster: s.poster } : s.image
+  );
 
   return (
     <motion.div
@@ -1735,24 +1781,38 @@ const ProjectShowcase = ({
         )}
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 18 }}>
-          {techTags.map((tagItem) => (
-            <motion.span
-              key={tagItem}
-              whileHover={{ scale: 1.08, backgroundColor: "rgba(255,255,255,0.12)" }}
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                padding: "4px 10px",
-                borderRadius: 999,
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "rgba(255,255,255,0.75)",
-                cursor: "default",
-              }}
-            >
-              {tagItem}
-            </motion.span>
-          ))}
+          {techTags.map((tagItem) => {
+            // A tag is a plain string, or { label, color, icon } for a coloured platform chip.
+            const isObj = typeof tagItem === "object";
+            const label = isObj ? tagItem.label : tagItem;
+            const color = isObj ? tagItem.color : null;
+            const TagIcon = isObj ? tagItem.icon : null;
+            return (
+              <motion.span
+                key={label}
+                whileHover={{ scale: 1.08, y: -1 }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: "4px 10px",
+                  borderRadius: 999,
+                  background: color
+                    ? `linear-gradient(135deg, ${color}33, ${color}14)`
+                    : "rgba(255,255,255,0.06)",
+                  border: `1px solid ${color ? `${color}80` : "rgba(255,255,255,0.12)"}`,
+                  color: color || "rgba(255,255,255,0.75)",
+                  boxShadow: color ? `0 0 14px -4px ${color}99` : "none",
+                  cursor: "default",
+                }}
+              >
+                {TagIcon && <TagIcon size={12} />}
+                {label}
+              </motion.span>
+            );
+          })}
         </div>
       </div>
 
@@ -1760,7 +1820,7 @@ const ProjectShowcase = ({
         <motion.div
           onMouseEnter={() => setImgHovered(true)}
           onMouseLeave={() => setImgHovered(false)}
-          onClick={() => openGallery && openGallery(slides.map((s) => s.image), index, `${title} — ${activeSlide.title}`)}
+          onClick={() => openGallery && openGallery(galleryItems, index, `${title} — ${activeSlide.title}`)}
           whileHover={{
             boxShadow: "0 22px 50px -14px rgba(168,85,247,0.4)",
           }}
@@ -1775,17 +1835,40 @@ const ProjectShowcase = ({
         >
           <div className={`relative w-full ${aspectClass} overflow-hidden`}>
             <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.img loading="lazy" decoding="async"
-                key={activeSlide.title}
-                src={activeSlide.image}
-                alt={`${altPrefix} — ${activeSlide.title}`}
-                custom={direction}
-                initial={{ opacity: 0, x: direction * 50 }}
-                animate={{ opacity: 1, x: 0, scale: imgHovered ? 1.045 : 1 }}
-                exit={{ opacity: 0, x: -direction * 50 }}
-                transition={{ duration: 0.55, ease: "easeInOut" }}
-                className="absolute inset-0 w-full h-full object-contain"
-              />
+              {activeSlide.video ? (
+                <motion.video
+                  key={activeSlide.title}
+                  ref={playWhenVisible}
+                  src={activeSlide.video}
+                  poster={activeSlide.poster}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onEnded={() => {
+                    setDirection(1);
+                    setIndex((prev) => (prev + 1) % total);
+                  }}
+                  aria-label={`${altPrefix} — ${activeSlide.title}`}
+                  custom={direction}
+                  initial={{ opacity: 0, x: direction * 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -direction * 50 }}
+                  transition={{ duration: 0.55, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full object-contain"
+                />
+              ) : (
+                <motion.img loading="lazy" decoding="async"
+                  key={activeSlide.title}
+                  src={activeSlide.image}
+                  alt={`${altPrefix} — ${activeSlide.title}`}
+                  custom={direction}
+                  initial={{ opacity: 0, x: direction * 50 }}
+                  animate={{ opacity: 1, x: 0, scale: imgHovered ? 1.045 : 1 }}
+                  exit={{ opacity: 0, x: -direction * 50 }}
+                  transition={{ duration: 0.55, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full object-contain"
+                />
+              )}
             </AnimatePresence>
           </div>
 
@@ -1944,6 +2027,7 @@ const CATEGORIES = [
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [showAllApps, setShowAllApps] = useState(false);
+  const [showMoreWeb, setShowMoreWeb] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [galleryImages, setGalleryImages] = useState([]);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -2352,6 +2436,72 @@ const Projects = () => {
             }}
           />
         </div>
+
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => setShowMoreWeb((prev) => !prev)}
+            aria-expanded={showMoreWeb}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "10px 24px",
+              borderRadius: 999,
+              fontSize: 14,
+              fontWeight: 600,
+              color: "#fff",
+              background: "linear-gradient(135deg, rgba(59,130,246,0.9), rgba(139,92,246,0.9))",
+              border: "1px solid rgba(255,255,255,0.14)",
+              cursor: "pointer",
+              boxShadow: "0 10px 30px -10px rgba(99,102,241,0.6)",
+            }}
+          >
+            {showMoreWeb ? "Show Less" : "Show 1 More Web Project"}
+            <motion.span animate={{ rotate: showMoreWeb ? 180 : 0 }} transition={{ duration: 0.3 }} style={{ display: "flex" }}>
+              <ChevronDown size={16} />
+            </motion.span>
+          </motion.button>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {showMoreWeb && (
+            <motion.div
+              key="more-web"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
+              style={{ overflow: "hidden" }}
+            >
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 16, marginBottom: 16, paddingTop: 4 }}>
+                <ProjectShowcase
+                  cardIndex={0}
+                  badgeIcon={Globe}
+                  badgeLabel="FEATURED WEB APPLICATION"
+                  title="Loan EMI Calculator"
+                  tag="React 19 · TypeScript · Vite"
+                  description="A loan EMI (Equated Monthly Instalment) calculator built with React 19 and TypeScript, structured like a large production codebase — feature modules with clean-architecture layers, dependency injection, a typed English/Hindi localization system and 138 automated tests. Enter an amount, rate and tenure to get the monthly EMI, total interest, total payment, an animated principal-vs-interest chart and a full yearly or monthly repayment schedule, with reducing-balance and flat-rate methods. Every calculation is saved to a searchable history you can reuse, delete with undo or clear. Runs entirely in the browser with no backend; history and preferences live in localStorage. Responsive, accessible and available in light and dark themes."
+                  techTags={["React 19", "TypeScript", "Vite", "Clean Architecture", "Dependency Injection", "Strategy Pattern", "i18n (EN/HI)", "Vitest", "Testing Library", "localStorage"]}
+                  slides={LOAN_EMI_SLIDES}
+                  links={[
+                    { label: "GitHub repo", url: "https://github.com/Shabanshaikhramajn/loan_emi_calculator", icon: Github },
+                  ]}
+                  altPrefix="Loan EMI Calculator"
+                  aspectClass="aspect-[1916/961]"
+                  openGallery={(images, imgIndex, galleryTitleText) => {
+                    setGalleryImages(images);
+                    setSelectedImage(imgIndex);
+                    setGalleryTitle(galleryTitleText);
+                    setGalleryOpen(true);
+                  }}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {galleryOpen && galleryImages.length > 0 && (
