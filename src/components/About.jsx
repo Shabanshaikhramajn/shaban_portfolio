@@ -245,7 +245,7 @@ const About = () => {
                 </motion.div>
                 <div>
                   <p className="text-lg font-bold text-foreground leading-none">
-                    <CountUp value={3} suffix="+ Years" />
+                    <CountUp value={5} suffix="+ Years" />
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">Experience</p>
                 </div>
